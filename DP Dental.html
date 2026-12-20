@@ -4731,6 +4731,33 @@ html .slide-up{transform:none}
 </section>
 
 
+<!-- HOME_FORM: phones only. On a computer this stays hidden and the Book buttons open the Contact page. -->
+<style>
+.hm-book{display:none}
+@media (max-width:860px){
+.hm-book{display:block;background:#faf8f5;padding:56px 0;color:var(--ink)}
+.hm-book-in{width:calc(100% - 40px);margin:0 auto}
+.hm-book h2{margin:0 0 20px;font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.12;letter-spacing:-.01em;text-align:center;color:var(--ink)}
+}
+</style>
+<section class="hm-book" id="home-book" data-screen-label="Book an appointment" aria-labelledby="hb-h">
+  <div class="hm-book-in">
+    <h2 id="hb-h">Book an appointment</h2>
+    <form class="ct-formbox" id="hm-book-form" novalidate>
+      <label>Full Name *<input name="name" autocomplete="name" placeholder="Full Name" required></label>
+      <label>Mobile Phone *<input name="phone" type="tel" autocomplete="tel" placeholder="Phone" required></label>
+      <label>WhatsApp number if different from above mobile number (please include country code e.g. +65)<input name="wa" type="tel"></label>
+      <label>Email *<input name="email" type="email" autocomplete="email" placeholder="Email" required></label>
+      <label>Let us know your concern<textarea name="concern" placeholder="E.g., I have jaw pain, I have ringing in the ear, I want straighter teeth etc..."></textarea></label>
+      <label>Your preferred date of appointment<input name="date" placeholder="YYYY - MM - DD" inputmode="numeric"></label>
+      <label class="ct-ok"><input type="checkbox" name="ok"><span>I acknowledge that the preferred date above isn’t confirmed until the clinic contacts me. By submitting this form, I agree to let DP Dental Pte Ltd and its associated partners and subsidiaries contact me and send me appointment reminders and marketing updates.</span></label>
+      <p class="sqa-err" role="alert" data-ct-err hidden></p>
+      <button type="submit">Submit</button>
+    </form>
+    <p class="ct-after">The clinic replies to forms within 2 working days to confirm the time. For anything urgent, call or WhatsApp.</p>
+  </div>
+</section>
+
 </div>
 
 <div id="view-sleep-quiz" hidden>
@@ -10353,14 +10380,14 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
   addEventListener('scroll',show,{passive:true}); show();
 })();
 </script>
-<script>/* Contact page form: checks the required boxes. This is a design, so nothing is sent. */
-(function(){var f=document.getElementById('ct-book-form');if(!f)return;var err=f.querySelector('[data-ct-err]');
+<script>/* Contact page form, and the same form on Home for phones: checks the required boxes. This is a design, so nothing is sent. */
+['ct-book-form','hm-book-form'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var err=f.querySelector('[data-ct-err]');
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),miss=[];
 if(!String(d.get('name')||'').trim())miss.push('name');
 if(!/^[0-9 +()-]{8,}$/.test(String(d.get('phone')||'').trim()))miss.push('phone number');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim()))miss.push('email');
 if(miss.length){err.textContent='Please add the '+miss.join(', ')+'.';err.hidden=false;return;}
-err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans-serif;font-size:24px">Thank you</h2><p style="margin:0;line-height:1.6">This is a preview, so nothing was sent. On the website, this form goes to the clinic.</p>';});})();
+err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans-serif;font-size:24px">Thank you</h2><p style="margin:0;line-height:1.6">This is a preview, so nothing was sent. On the website, this form goes to the clinic.</p>';});});
 </script>
 
 <script>
@@ -12757,7 +12784,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 /* BOOK_CTA: make sure every section on every page has a CTA that scrolls to the page's booking area.
    Target, in order: a booking form section (.sqa-book / #svd-book-section), a section labelled "Book…",
    the "Come and meet us" section, else the footer. Existing plain "Book An Appointment" buttons scroll to the booking form;
-   on a page with no booking form (home, services, about, blog, reviews, sustainability) they open the Contact page. */
+   on a page with no booking form showing (services, about, blog, reviews, sustainability, and home on a computer)
+   they open the Contact page. Home has a form on phones only (HOME_FORM). */
 (function(){
   var LABEL='Book An Appointment', BOOK_RE=/^book (an?|your) [a-z ]{3,32}$/i;
   function vis(e){ if(!e) return false; var r=e.getBoundingClientRect(); return (r.width>0||r.height>0) && getComputedStyle(e).visibility!=='hidden'; }
