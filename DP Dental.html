@@ -10265,6 +10265,25 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
 </section>
 </div>
 
+<style>/* FOOTER_MORE: newsletter and brands in the footer */
+.footer-news p{margin:0 0 16px;font-size:14px;line-height:1.55}
+.nl-form{width:300px;max-width:100%;box-sizing:border-box;margin:0;padding:24px;border-radius:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:14px}
+.nl-form label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600}
+.nl-form input{width:100%;box-sizing:border-box;height:40px;padding:0 14px;border:1px solid #8b93a3;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.nl-form input:focus-visible{outline:2px solid #ee7462;outline-offset:1px}
+.nl-form button{height:46px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.nl-form button:hover{background:#222f47}
+.nl-form p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+.footer-brands{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:32px}
+.footer-logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px}
+.footer-logos a{display:block;transition:opacity .2s ease}.footer-logos a:hover{opacity:.75}
+.footer-logos a:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:4px}
+.footer-logos img{display:block;width:auto;height:var(--h)}
+@media (min-width:1180px){.footer-inner{grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,.85fr) minmax(0,1.5fr) 300px;gap:40px 36px}}
+@media (min-width:861px) and (max-width:1179px){.footer-news{grid-column:1/2}.footer-brands{grid-column:2/-1;border-top:0;padding-top:0}.footer-logos{display:grid;grid-template-columns:repeat(2,max-content);gap:36px 64px}}
+@media (max-width:600px){.footer-inner .footer-contact,.footer-inner .footer-news{grid-column:1/-1}.footer-inner .footer-contact a{display:inline;padding:0}.nl-form{width:100%;max-width:340px}
+.footer-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.footer-col .footer-logos a{padding:0;display:block}.footer-logos img{max-width:100%;height:auto;max-height:var(--h)}}
+</style>
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
@@ -10278,6 +10297,9 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
         </a>
         <a href="#" aria-label="Facebook">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/dp-dental" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         </a>
         <a href="#" aria-label="Google">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 12h-9"/></svg>
@@ -10301,12 +10323,13 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
       <h4>Company</h4>
       <ul>
         <li><a href="#about" class="nav-view-link" data-view="about">About Us</a></li>
+        <li><a href="https://www.dpdental.com/case-study/">Case Studies</a></li>
         <li><a href="#contact" class="nav-view-link" data-view="contact" data-target="ct-c">Our Locations</a></li>
         <li><a href="#contact" class="nav-view-link" data-view="contact">Contact</a></li>
       </ul>
     </div>
 
-    <div class="footer-col">
+    <div class="footer-col footer-contact">
       <h4>Contact</h4>
       <ul>
         <li class="contact-line">
@@ -10331,6 +10354,27 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
         </li>
       </ul>
     </div>
+
+    <div class="footer-col footer-news">
+      <h4>Newsletter</h4>
+      <p>Receive updates and tips from DP Dental.</p>
+      <form class="nl-form" id="nl-form" novalidate>
+        <label>Full name<input type="text" name="name" autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" autocomplete="email"></label>
+        <p data-nl-err role="alert" hidden></p>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="footer-col footer-brands">
+      <h4>Our brands</h4>
+      <div class="footer-logos">
+          <a href="https://www.avantirwellness.com/" target="_blank" rel="noopener"><img src="images/brand-avantir-wellness.png" alt="Avantir Wellness" width="219" height="99" style="--h:56px"></a>
+          <a href="https://dpacademy.org/" target="_blank" rel="noopener"><img src="images/brand-dp-academy.png" alt="DP Academy" width="152" height="152" style="--h:76px"></a>
+          <a href="https://progressivepractice.asia/" target="_blank" rel="noopener"><img src="images/brand-progressive-practice.png" alt="Progressive Practice" width="335" height="80" style="--h:38px"></a>
+          <a href="https://www.linguadontics.com/" target="_blank" rel="noopener"><img src="images/brand-school-of-linguadontics.png" alt="School of Linguadontics" width="218" height="71" style="--h:46px"></a>
+      </div>
+    </div>
   </div>
 
   <div class="footer-bottom">
@@ -10343,43 +10387,12 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
     </div>
   </div>
 </footer>
-
-<!-- FLOAT_CONTACT: Call and WhatsApp stay on screen on every page, with a choice of clinic, like the live site's round buttons.
-     Keep the class name "chaty": the website's lead log counts taps inside it as "Floating button". -->
-<style>
-.dpf{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
-.dpf.is-on{opacity:1;visibility:visible;transform:none}
-.dpf-btn{width:54px;height:54px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 22px rgba(20,26,38,.28)}
-.dpf-btn:hover,.dpf-btn[aria-expanded="true"]{background:#222f47}
-.dpf-btn.is-wa{background:#25d366}.dpf-btn.is-wa:hover,.dpf-btn.is-wa[aria-expanded="true"]{background:#1fb857}
-.dpf-btn svg{width:24px;height:24px}
-.dpf-panel{width:248px;box-sizing:border-box;padding:16px 18px 8px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 18px 44px rgba(20,26,38,.28)}
-.dpf-panel[hidden]{display:none}
-.dpf-panel p{margin:0 0 6px;font-size:15px;font-weight:700}
-.dpf-panel a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-top:1px solid rgba(46,64,95,.14);color:var(--ink);font-size:15.5px;text-decoration:none}
-.dpf-panel a:hover{color:#c4513f}
-.dpf-btn:focus-visible,.dpf-panel a:focus-visible{outline:3px solid #f4a08f;outline-offset:2px}
-@media (min-width:861px){.dpf{right:24px;bottom:24px}}
-@media (prefers-reduced-motion:reduce){.dpf{transition:none}}
-@media print{.dpf{display:none}}
-</style>
-<div class="dpf chaty" id="dpFloat">
-  <div class="dpf-panel" id="dpf-call" hidden><p>Call DP Dental</p><a href="tel:+6562193082"><b>Orchard</b><span>6219 3082</span></a><a href="tel:+6564404605"><b>Katong</b><span>6440 4605</span></a></div>
-  <div class="dpf-panel" id="dpf-wa" hidden><p>WhatsApp DP Dental</p><a href="https://wa.me/6581286913" target="_blank" rel="noopener"><b>Orchard</b><span>8128 6913</span></a><a href="https://wa.me/6580577381" target="_blank" rel="noopener"><b>Katong</b><span>8057 7381</span></a></div>
-  <button type="button" class="dpf-btn" aria-expanded="false" aria-controls="dpf-call" aria-label="Call the clinic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
-  <button type="button" class="dpf-btn is-wa" aria-expanded="false" aria-controls="dpf-wa" aria-label="WhatsApp the clinic"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg></button>
-</div>
-<script>/* FLOAT_CONTACT: shows after a short scroll (the top of each page has its own buttons); one panel open at a time */
-(function(){
-  var r=document.getElementById('dpFloat'); if(!r) return; var bs=[].slice.call(r.querySelectorAll('.dpf-btn'));
-  function open(b){ bs.forEach(function(x){ var on=x===b; x.setAttribute('aria-expanded',on?'true':'false'); document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); }
-  r.addEventListener('click',function(e){ var b=e.target.closest('.dpf-btn'); if(b) open(b.getAttribute('aria-expanded')==='true'?null:b); else if(e.target.closest('a')) setTimeout(function(){open(null);},300); });
-  document.addEventListener('click',function(e){ if(!r.contains(e.target)) open(null); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') open(null); });
-  function show(){ var on=window.scrollY>320; if(on===r.classList.contains('is-on')) return; r.classList.toggle('is-on',on); if(!on) open(null); }
-  addEventListener('scroll',show,{passive:true}); show();
-})();
+<script>/* Newsletter form in the footer. This is a design, so nothing is sent. */
+(function(){var f=document.getElementById('nl-form');if(!f)return;var err=f.querySelector('[data-nl-err]');f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),ok=String(d.get('name')||'').trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim());
+if(!ok){err.textContent='Please add your name and email.';err.hidden=false;return;}f.innerHTML='<p>This is a preview, so nothing was sent. On the website, this signs you up.</p>';});})();
 </script>
+
+<!-- The round Call and WhatsApp buttons on the website come from the Chaty plugin. They are not part of this design. -->
 <script>/* Contact page form, and the same form on Home for phones: checks the required boxes. This is a design, so nothing is sent. */
 ['ct-book-form','hm-book-form'].forEach(function(id){var f=document.getElementById(id);if(!f)return;var err=f.querySelector('[data-ct-err]');
 f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f),miss=[];
@@ -14065,6 +14078,87 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
           ['fontFamily','fontSize','lineHeight','color','textAlign','letterSpacing'].forEach(function(n){d.style[n]=cs[n]});col.insertBefore(d,ref);});
         body.forEach(function(p){p.classList.add('hm-orig')});});});}
   setInterval(run,800);addEventListener('hashchange',function(){setTimeout(run,600);setTimeout(run,1600)});addEventListener('load',function(){setTimeout(run,500)});
+})();
+</script>
+<script>/* SVC_CATS: "Our dental services" below desktop: grouped into categories, each a sideways-scrolling row with side arrows and edge fades. Desktop (1024px and up) keeps the original grid. */
+(function(){
+  var CATS=[
+    ['For kids',['svc-kids','svc-invisalign-first','svc-smartee','svc-omt']],
+    ['Sleep and jaw',['svc-sleep-apnoea','svc-tmj']],
+    ['Everyday care',['svc-general','svc-scaling','svc-scaling-la','svc-xray','svc-root-canal','svc-extraction','svc-same-day-crown']],
+    ['Fillings and gum care',['svc-fillings','svc-amalgam','svc-inlays','svc-dentures','svc-laser-perio','svc-laser-healing']],
+    ['Smile transformations',['svc-implants','svc-invisalign','svc-braces','svc-whitening','svc-gum-contour']]
+  ];
+  var MQ=matchMedia('(max-width:1023px)');
+  var css='#view-services .svc-cats{display:flex;flex-direction:column;gap:clamp(40px,6vw,56px)}'+
+    '#view-services .svc-cats[hidden]{display:none}'+
+    '#view-services .svc-cat-head{margin:0;padding-bottom:14px;border-bottom:1px solid rgba(46,64,95,.12)}'+
+    '#view-services .svc-cat-head h2{margin:0;font-family:Sora,system-ui,sans-serif;font-size:clamp(24px,3.2vw,30px);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}'+
+    '#view-services .svc-rowwrap{position:relative}#view-services .svc-row > .svc-card{position:relative}'+
+    '#view-services .svc-row{--fl:0px;--fr:0px;display:flex;gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:16px 56px 30px;scroll-padding-inline:56px;margin:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}'+
+    '#view-services .svc-row.fade-l{--fl:48px}#view-services .svc-row.fade-r{--fr:48px}'+
+    '#view-services .svc-row::-webkit-scrollbar{display:none}'+
+    '#view-services .svc-row:focus-visible{outline:2px solid #ee7462;outline-offset:2px;border-radius:12px}'+
+    '#view-services .svc-row > .svc-card{flex:0 0 calc((100% - 20px) / 2);min-width:0;scroll-snap-align:start}'+
+    '#view-services .svc-side{position:absolute;top:var(--side-mid,38%);transform:translateY(-50%);z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:0;background:#fff;color:var(--ink);box-shadow:0 6px 18px rgba(46,64,95,.18);cursor:pointer;transition:opacity .2s,background .2s,color .2s}'+
+    '#view-services .svc-side svg{width:18px;height:18px}'+
+    '#view-services .svc-side:hover:not(:disabled){background:#ee7462;color:#fff}'+
+    '#view-services .svc-side:disabled{opacity:0;pointer-events:none}'+
+    '#view-services .svc-side-l{left:6px}#view-services .svc-side-r{right:6px}'+
+    '@media (max-width:640px){#view-services .svc-cat-head{text-align:center}'+
+      '#view-services .svc-row{gap:14px;margin:0 -20px;padding:14px 44px 28px;scroll-padding-inline:44px}'+
+      '#view-services .svc-row.fade-l{--fl:36px}#view-services .svc-row.fade-r{--fr:36px}'+
+      '#view-services .svc-row > .svc-card{flex-basis:100%}'+
+      '#view-services .svc-side{width:36px;height:36px}#view-services .svc-side svg{width:16px;height:16px}#view-services .svc-side-l{left:-16px}#view-services .svc-side-r{right:-16px}}'+
+    '@media (prefers-reduced-motion:reduce){#view-services .svc-row{scroll-behavior:auto}#view-services .svc-side{transition:none}}'+
+    'html body #view-services .bk-cta-row[data-bk-auto]{display:none !important}'+
+    'html body #view-services .svc-cta-inner .btn-primary{transition:background .2s ease,color .2s ease,border-color .2s ease}'+
+    'html body #view-services .svc-cta-inner .btn-primary:hover,html body #view-services .svc-cta-inner .btn-primary:focus-visible{background:#2e405f !important;border-color:#2e405f !important;color:#fff !important;box-shadow:none !important}';
+  var ARR=['<path d="M15 6l-6 6 6 6"/>','<path d="M9 6l6 6-6 6"/>'];
+  function ic(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ARR[i]+'</svg>';}
+  var v,g,wrap,order;
+  function sync(sec){var r=sec.querySelector('.svc-row'),b=sec.querySelectorAll('.svc-side'),max=r.scrollWidth-r.clientWidth,x=r.scrollLeft;
+    b[0].disabled=x<=2;b[1].disabled=x>=max-2;r.classList.toggle('fade-l',x>2);r.classList.toggle('fade-r',x<max-2);
+    var m=r.querySelector('.svc-card');if(m)sec.querySelector('.svc-rowwrap').style.setProperty('--side-mid',(r.offsetTop+m.offsetTop+m.offsetHeight/2)+'px');}
+  function syncAll(){if(wrap)[].forEach.call(wrap.querySelectorAll('.svc-cat'),sync);}
+  function setup(){
+    v=document.getElementById('view-services');if(!v)return false;g=v.querySelector('.svc-grid');if(!g)return false;
+    if(wrap)return true;
+    if(!document.getElementById('svc-cats-css')){var st=document.createElement('style');st.id='svc-cats-css';st.textContent=css;document.head.appendChild(st);}
+    order=[].slice.call(g.querySelectorAll(':scope > .svc-card'));
+    var left=order.map(function(c){return c.id}).filter(function(id){return !CATS.some(function(c){return c[1].indexOf(id)>-1})});
+    var list=CATS.slice();if(left.length)list.push(['More services',left]);
+    wrap=document.createElement('div');wrap.className='svc-cats';wrap.hidden=true;
+    list.forEach(function(c,i){
+      var ids=c[1].filter(function(id){return order.some(function(o){return o.id===id})});if(!ids.length)return;
+      var sec=document.createElement('section');sec.className='svc-cat';sec.setAttribute('aria-labelledby','svc-cat-h'+i);sec.setAttribute('data-ids',ids.join(' '));
+      sec.innerHTML='<div class="svc-cat-head"><h2 id="svc-cat-h'+i+'">'+c[0]+'</h2></div><div class="svc-rowwrap">'+
+        '<button type="button" class="svc-side svc-side-l" data-d="-1" aria-label="Previous '+c[0]+' services">'+ic(0)+'</button>'+
+        '<div class="svc-row" role="region" tabindex="0" aria-label="'+c[0]+'"></div>'+
+        '<button type="button" class="svc-side svc-side-r" data-d="1" aria-label="More '+c[0]+' services">'+ic(1)+'</button></div>';
+      var row=sec.querySelector('.svc-row');
+      [].forEach.call(sec.querySelectorAll('.svc-side'),function(b){b.addEventListener('click',function(){
+        var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,card=row.querySelector('.svc-card'),step=card?card.offsetWidth+parseFloat(getComputedStyle(row).columnGap||20):row.clientWidth;
+        row.scrollBy({left:(+b.getAttribute('data-d'))*step,behavior:reduce?'auto':'smooth'});});});
+      row.addEventListener('scroll',function(){sync(sec)},{passive:true});
+      wrap.appendChild(sec);
+    });
+    g.parentNode.insertBefore(wrap,g);
+    addEventListener('resize',syncAll);
+    new MutationObserver(function(){setTimeout(syncAll,30)}).observe(v,{attributes:true,attributeFilter:['hidden','style','class']});
+    return true;
+  }
+  function apply(){
+    if(!setup())return;
+    if(MQ.matches){
+      [].forEach.call(wrap.querySelectorAll('.svc-cat'),function(sec){var row=sec.querySelector('.svc-row');sec.getAttribute('data-ids').split(' ').forEach(function(id){var c=document.getElementById(id);if(c&&c.parentNode!==row)row.appendChild(c)});});
+      wrap.hidden=false;g.style.display='none';setTimeout(syncAll,30);setTimeout(syncAll,600);
+    }else{
+      order.forEach(function(c){g.appendChild(c)});g.style.display='';wrap.hidden=true;
+    }
+  }
+  apply();if(MQ.addEventListener)MQ.addEventListener('change',apply);else MQ.addListener(apply);
+  addEventListener('load',apply);addEventListener('hashchange',function(){setTimeout(apply,300)});
 })();
 </script>
 <script data-deploy-fix="service-links">
