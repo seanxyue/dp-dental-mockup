@@ -6661,6 +6661,7 @@ html body #view-service-detail .tt-x .tt-q{all:unset;box-sizing:border-box;width
 html body #view-service-detail .tt-x .tt-a p{margin:0 !important;padding:0 22px 20px 58px !important;font-size:16px !important;line-height:1.65 !important;color:#5b6e8c !important;text-align:left !important}
 html body #view-service-detail .tt-x .tt-a p strong{color:var(--ink) !important}
 html body #view-service-detail .tt-x .tt-a p:first-child{padding-bottom:6px !important;color:var(--ink) !important}
+html body #view-service-detail .tt-x .tt-a p:last-child{padding-bottom:20px !important}
 html body #view-service-detail .tt-x .tt-a p.tt-ex{font-size:15px !important;line-height:1.65 !important}
 html body #view-service-detail .tt-x > h2{padding-bottom:clamp(18px,2vw,24px) !important;border-bottom:1px solid rgba(46,64,95,.12) !important}
 html body #view-service-detail .tt-x .tt-acc > .bk-cta-row{margin:10px 0 0 !important;padding:0 !important;border:0 !important;display:flex !important;width:100% !important}
@@ -13276,7 +13277,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     'svc-kids':{h:/^Baby bottle tooth decay/,m:[[/^Only milk/i,''],[/^An open cup/i,''],[/^Lifting the lip/i,''],[/^Wiping/i,'']]},
     'svc-fillings':{h:/^Why fillings are replaced/,m:[[/^Staining/i,''],[/^Wear/i,''],[/^Leaks/i,'']]},
     'svc-inlays':{h:/^Cracked and broken cusps/,m:[[/^A cusp that has broken/i,''],[/^A cusp that has cracked/i,''],[/^Fine lines/i,'']]},
-    'svc-same-day-crown':{h:/^Cracked and broken teeth/,m:[[/^A chip/i,''],[/^A crack into the tooth/i,''],[/^A crack into the nerve/i,''],[/^A crack down/i,'']]},
+    'svc-same-day-crown':{h:/^Cracked and broken teeth/,m:[[/^A chip/i,'images/crown-crack-chip.jpg'],[/^A crack into the tooth/i,'images/crown-crack-into-tooth.jpg'],[/^A crack into the nerve/i,'images/crown-crack-into-nerve.jpg'],[/^A crack down/i,'images/crown-crack-root.jpg']]},
     'svc-extraction':{h:/^Surgical extraction/,m:[[/^Below the gum/i,'images/extraction-surgical-below-gum-v2.jpg'],[/^Partly through/i,'images/extraction-surgical-partly-through-v2.jpg'],[/^Broken off/i,'images/extraction-surgical-broken-off-v2.jpg'],[/^Impacted/i,'images/extraction-surgical-impacted-v2.jpg']]}
   };
   var PH='<span class="gd-ph"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg></span>';
@@ -13832,6 +13833,21 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
         return '<div class="ci-card"><div class="ci-fr"><span class="ci-ic" aria-hidden="true">'+I[i]+'</span><image-slot id="ci-'+i+'" shape="rect" placeholder="Drop image" aria-label="'+hd+'"></image-slot></div><h3>'+hd+'</h3><p>'+t+'</p></div>';}).join('')+'</div>';
       var box=document.createElement('div');box.innerHTML=g;pr.remove();var row=x.querySelector(':scope > .bk-cta-row');x.insertBefore(box.firstChild,row||null);if(row)x.appendChild(row);});}
   setInterval(run,600);addEventListener('hashchange',function(){setTimeout(run,500);setTimeout(run,1500)});addEventListener('load',function(){setTimeout(run,400)});
+})();
+</script>
+<script>/* CC_PICS: "Caring for a crown" frame picture (one picture for all dropdowns; add more entries to switch per dropdown) */
+(function(){
+  var P={'svc-same-day-crown':['images/crown-care-flatlay.jpg']};
+  function run(){var v=document.getElementById('view-service-detail');if(!v)return;var L=P[v.getAttribute('data-svc')];if(!L)return;
+    var x=v.querySelector('.svd-x-prose.tt-x');if(!x||x.__ccp)return;var pic=x.querySelector('.tt-pic'),items=x.querySelectorAll('.tt-item');if(!pic||!items.length)return;x.__ccp=1;
+    var srcs=[],last='';for(var i=0;i<items.length;i++){if(L[i])last=L[i];srcs.push(last||L.filter(Boolean)[0]||'');}
+    var uniq=[];srcs.forEach(function(s){if(s&&uniq.indexOf(s)<0)uniq.push(s)});if(!uniq.length)return;
+    pic.innerHTML=uniq.map(function(s){return '<img src="'+window.__img(s)+'" alt="" loading="lazy">'}).join('');var imgs=pic.querySelectorAll('img');
+    function show(k){var s=srcs[k];[].forEach.call(imgs,function(m,j){m.classList.toggle('is-on',uniq[j]===s)});}
+    function cur(){for(var i=0;i<items.length;i++)if(items[i].classList.contains('is-open'))return i;return -1;}
+    var k0=cur();show(k0<0?0:k0);
+    [].forEach.call(items,function(it,i){it.querySelector('.tt-q').addEventListener('click',function(){setTimeout(function(){var k=cur();if(k>=0)show(k);},0);});});}
+  setInterval(run,700);addEventListener('load',function(){setTimeout(run,500)});
 })();
 </script>
 <script>/* PH_NAV: photo-card benefit carousels on phones get side arrows around the dots */
