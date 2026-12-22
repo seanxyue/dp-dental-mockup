@@ -10273,58 +10273,6 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
 </section>
 </div>
 
-<!-- THANKS_VIEW: the thank-you page every booking form goes to after a send (Sean, 22 Dec 2026). One design for all of DP's
-     thank-you addresses (/thank-you/, /thank-you-tmj/, /thank-you-sleep-apnea/ ...); the addresses stay, Google Ads counts form leads by them. -->
-<div id="view-thanks" hidden>
-<style>
-#view-thanks{--ctp:clamp(56px,6.5vw,96px)}
-#view-thanks .ct-in{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"text photo";grid-template-rows:none;align-items:center}
-#view-thanks .ct-text p{margin:0}
-#view-thanks .ct-photo{min-height:0;aspect-ratio:4/3}
-#view-thanks .ct-photo img{object-position:50% 50%}
-#view-thanks .ty-urgent{margin:calc(-1 * clamp(10px,1.4vw,18px)) 0 clamp(22px,2.6vw,34px);font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--ink)}
-@media (max-width:860px){
-#view-thanks .ct-in{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "photo"}
-#view-thanks .ty-urgent{text-align:center}
-}
-</style>
-<section class="ct-top" data-screen-label="Thank you" aria-labelledby="ty-h">
-  <div class="ct-in">
-    <div class="ct-text">
-      <h1 id="ty-h">Thank you for your enquiry</h1>
-      <p>Our team will contact you within 2 working days to confirm your appointment.</p>
-    </div>
-    <div class="ct-photo"><img src="images/10b7b5fbfe91ede1ee81bd2c943d1f04.jpg" alt="The DP Dental care team"></div>
-  </div>
-</section>
-<section class="ct-clinics" id="ty-clinics" aria-labelledby="ty-c">
-  <div class="ct-wrap">
-    <h2 id="ty-c">Our clinics</h2>
-    <p class="ty-urgent">For anything urgent, call or WhatsApp the clinic.</p>
-    <div class="ct-grid">
-      <article class="ct-card">
-        <h3><a href="https://www.dpdental.com/dp-dental-orchard-clinic/" target="_blank" rel="noopener">DP Dental Orchard</a></h3>
-        <ul class="ct-rows">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>9 Scotts Road, #07-01 Scotts Medical Center, Pacific Plaza, Singapore 228210<br>Near Orchard MRT</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday, 9 AM to 6 PM<br>Saturday, 9 AM to 5 PM<br>Closed on Sundays and public holidays</span></li>
-        </ul>
-        <div class="ct-num"><a href="tel:+6562193082"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 6219 3082</a><a href="https://wa.me/6581286913" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg>WhatsApp 8128 6913</a><a href="https://www.google.com/maps?cid=8514112420876057413" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a></div>
-        <iframe class="ct-map" src="https://maps.google.com/maps?q=1.3065092,103.8321512&amp;t=m&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Map showing DP Dental Orchard"></iframe>
-      </article>
-      <article class="ct-card">
-        <h3><a href="https://www.dpdental.com/dp-dental-katong-clinic/" target="_blank" rel="noopener">DP Dental Katong</a></h3>
-        <ul class="ct-rows">
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>451 Joo Chiat Rd, #02-01/03 Katong Point, Singapore 427664</span></li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday, 9 AM to 6 PM<br>Saturday, 9 AM to 5 PM<br>Closed on Sundays and public holidays</span></li>
-        </ul>
-        <div class="ct-num"><a href="tel:+6564404605"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 6440 4605</a><a href="https://wa.me/6580577381" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg>WhatsApp 8057 7381</a><a href="https://www.google.com/maps/search/?api=1&amp;query=DP+Dental+Katong+Point+451+Joo+Chiat+Rd+Singapore+427664" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a></div>
-        <iframe class="ct-map" src="https://maps.google.com/maps?q=1.3069216,103.9045661&amp;t=m&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Map showing DP Dental Katong"></iframe>
-      </article>
-    </div>
-    <p class="ct-mail">Email <a href="mailto:enquiries@dpdental.com.sg">enquiries@dpdental.com.sg</a></p>
-  </div>
-</section>
-</div>
 <style>/* FOOTER_MORE: newsletter and brands in the footer */
 .footer-news p{margin:0 0 16px;font-size:14px;line-height:1.55}
 .nl-form{width:300px;max-width:100%;box-sizing:border-box;margin:0;padding:24px;border-radius:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:14px}
@@ -11076,7 +11024,6 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       services: document.getElementById('view-services'),
       about: document.getElementById('view-about'),
       contact: document.getElementById('view-contact'),
-      thanks: document.getElementById('view-thanks'),
       blog: document.getElementById('view-blog'),
       reviews: document.getElementById('view-reviews'),
       sustainability: document.getElementById('view-sustainability'),
@@ -12448,7 +12395,6 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       if (name === 'services') hash = '#services';
       if (name === 'about') hash = '#about';
       if (name === 'contact') hash = '#contact';
-      if (name === 'thanks') hash = '#thanks';
       if (name === 'blog') hash = '#blog';
       if (name === 'reviews') hash = '#reviews';
       if (name === 'sustainability') hash = '#sustainability';
@@ -12495,7 +12441,7 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       if (hash === '#about') {
         return { name: 'about' };
       }
-      if (hash === '#contact' || hash === '#thanks' || hash === '#blog' || hash === '#reviews' || hash === '#sustainability' || hash === '#sleep-quiz' || hash === '#smartee' || hash === '#sleep-thanks-adult' || hash === '#sleep-thanks-child') {
+      if (hash === '#contact' || hash === '#blog' || hash === '#reviews' || hash === '#sustainability' || hash === '#sleep-quiz' || hash === '#smartee' || hash === '#sleep-thanks-adult' || hash === '#sleep-thanks-child') {
         return { name: hash.slice(1) };
       }
       return { name: 'home' };
