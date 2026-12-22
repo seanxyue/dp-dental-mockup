@@ -10282,6 +10282,10 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
 .nl-form button{height:46px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .nl-form button:hover{background:#222f47}
 .nl-form p{margin:0;font-size:14px;line-height:1.5;color:var(--ink)}
+/* NL_NOTE: consent line under the newsletter form (PDPA: say what the email is for, link the Privacy Policy). Same colour as the footer text, never lighter. */
+.footer-news .nl-note{max-width:340px;margin:14px 0 0;font-size:13px;line-height:1.5;color:rgba(255,255,255,.72)}
+.footer-news .nl-note a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.footer-news .nl-note a:hover{color:#ee7462}
 .footer-brands{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:32px}
 .footer-logos{display:flex;flex-wrap:wrap;align-items:center;gap:28px 56px}
 .footer-logos a{display:block;transition:opacity .2s ease}.footer-logos a:hover{opacity:.75}
@@ -10372,6 +10376,7 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
         <p data-nl-err role="alert" hidden></p>
         <button type="submit">Subscribe</button>
       </form>
+      <p class="nl-note">By subscribing, you agree to get DP Dental's newsletter by email. You can unsubscribe at any time. See our <a href="https://www.dpdental.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>
     </div>
 
     <div class="footer-col footer-brands">
