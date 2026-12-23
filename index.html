@@ -5663,6 +5663,7 @@ body.home-wide-nav .hero-inner > nav.top-nav,body.home-wide-nav .hero-inner > na
     if (msg) { err.textContent = msg; err.hidden = false; return; }
     var study = (bf.querySelector('input[name="study"]:checked') || {}).value || '';
     if (GHL_BOOKING_WEBHOOK_URL) { try { fetch(GHL_BOOKING_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: name, phone: phone, email: email, child_age: state.kind === 'child' && bf.age ? bf.age.value.trim() : '', sleep_study: study, source: state.kind === 'child' ? 'Child sleep quiz page' : 'Adult sleep quiz page' }) }); } catch (x) {} }
+    if (window.__goThanks && window.__goThanks(bf)) return;
     bf.innerHTML = '<h3 style="margin:0;font-family:Sora,system-ui,sans-serif;font-size:22px">Thank you, ' + esc(name) + '.</h3><p class="sqa-hint">The team will be in touch to confirm a time. For anything urgent, call 6219 3082.</p>';
   });
 
@@ -5721,9 +5722,9 @@ body.home-wide-nav .hero-inner > nav.top-nav,body.home-wide-nav .hero-inner > na
     <h1>Thank you. <span>The result is on its way.</span></h1>
     <p class="sqa-lead slt-mail">It can take a few minutes to arrive. If it does not, the spam folder is worth checking.<span data-thanks-email-line hidden> Sent to <b data-thanks-email></b>.</span></p>
     <div class="sqa-btns">
-      <a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="btn-primary sqa-wa">WhatsApp 8128 6913</a>
-      <a href="tel:+6562193082" class="btn-primary">Call 6219 3082</a>
+      <a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="ty-wa" aria-label="Chat on WhatsApp, 8128 6913"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg><span>WhatsApp 8128 6913</span></a>
     </div>
+    <p class="ty-call">Or call <a href="tel:+6562193082">6219 3082</a></p>
   </div>
 </section>
 
@@ -5768,9 +5769,9 @@ body.home-wide-nav .hero-inner > nav.top-nav,body.home-wide-nav .hero-inner > na
     <h1>Thank you. <span>The result is on its way.</span></h1>
     <p class="sqa-lead slt-mail">It can take a few minutes to arrive. If it does not, the spam folder is worth checking.<span data-thanks-email-line hidden> Sent to <b data-thanks-email></b>.</span></p>
     <div class="sqa-btns">
-      <a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="btn-primary sqa-wa">WhatsApp 8128 6913</a>
-      <a href="tel:+6562193082" class="btn-primary">Call 6219 3082</a>
+      <a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="ty-wa" aria-label="Chat on WhatsApp, 8128 6913"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg><span>WhatsApp 8128 6913</span></a>
     </div>
+    <p class="ty-call">Or call <a href="tel:+6562193082">6219 3082</a></p>
   </div>
 </section>
 
@@ -6078,12 +6079,303 @@ body.home-wide-nav .hero-inner > nav.top-nav,body.home-wide-nav .hero-inner > na
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim()))miss.push('email');
     if(!d.get('who'))miss.push('who the appointment is for');
     if(miss.length){err.textContent='Please add the '+miss.join(', ')+'.';err.hidden=false;return;}
-    err.hidden=true;f.innerHTML='<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';
+    err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';
   });
 })();
 </script>
 </div>
 
+<!-- SMARTEE_V2: children and adult Smartee pages, rebuilt 23 Dec 2026 from Dr Yue's direction (static views; svc-smartee and svc-smartee-kids route here) -->
+<style id="smk-style">
+.smk-view{--ink:#2e405f;--coral:#ee7462;--coral-text:#c4513f;background:#fff}.smk-view .smk-hero h1 em{font-style:normal;color:var(--coral)}.smk-body{max-width:1440px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,6vw,83px) clamp(20px,4.5vw,58px) clamp(40px,5vw,64px);display:flex;flex-direction:column;gap:clamp(24px,3vw,40px)}.smk-body-end{padding-top:clamp(16px,3vw,40px);padding-bottom:clamp(48px,6vw,80px)}.smk-sec{border-radius:24px;box-sizing:border-box;padding:clamp(28px,5vw,64px)}.smk-card{background:#fff;border:1px solid rgba(46,64,95,.07);box-shadow:0 1px 0 rgba(46,64,95,.05),0 24px 60px -32px rgba(46,64,95,.2)}.smk-navy{background:#2e405f;color:#fff;box-shadow:0 30px 70px -36px rgba(46,64,95,.55)}.smk-h2{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}.smk-navy .smk-h2{color:#fff}.smk-h3{margin:10px 0 0;font-family:Sora,system-ui,sans-serif;font-size:19px;font-weight:700;color:var(--ink)}.smk-p{margin:0;font-size:17px;line-height:1.65;color:var(--ink);text-wrap:pretty;max-width:62ch}.smk-p strong,.smk-lead strong,.smk-sign-body strong,.smk-sign-card strong{font-weight:700}.smk-p-light{color:rgba(255,255,255,.84)}.smk-lead{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--ink);text-wrap:pretty}.smk-stack{display:flex;flex-direction:column;gap:18px}.smk-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}.smk-textlink{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15.5px;color:var(--coral-text);text-decoration:none}.smk-textlink:hover{text-decoration:underline;text-underline-offset:3px}a.smk-inline{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}.smk-sec-cta{margin-top:28px}.smk-navy .btn-primary.smk-btn-light{background:#fff !important;color:#2e405f !important;border-color:#fff !important}.smk-navy .btn-primary.smk-btn-light:hover{background:transparent !important;color:#fff !important}.smk-signs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}.smk-signs-left{display:flex;flex-direction:column;gap:14px}.smk-sign-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.smk-sign-btn{width:100%;display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16.5px;font-weight:700;line-height:1.35;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}.smk-sign-btn:hover{background:rgba(255,255,255,.12)}.smk-sign.is-open .smk-sign-btn{background:#fff;color:var(--ink);border-color:#fff}.smk-sign-n{font-size:13px;letter-spacing:.08em;color:var(--coral);min-width:22px}.smk-sign-t{flex:1}.smk-sign-ic{width:10px;height:10px;flex-shrink:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px;opacity:.7;transition:transform .25s}.smk-sign-body{display:none}.smk-sign-card{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(24px,3vw,36px);position:sticky;top:110px}.smk-sign-card h3,.smk-sign-body h3{margin:0;font-family:Sora,system-ui,sans-serif;font-size:clamp(21px,2vw,26px);line-height:1.2;color:var(--ink)}.smk-sign-part{margin-top:18px;padding-top:16px;border-top:1px solid rgba(46,64,95,.13)}.smk-sign-lbl{margin:0 0 6px !important;font-size:15px !important;font-weight:800;color:var(--ink) !important}.smk-sign-part p{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}.smk-sign-more{margin:18px 0 0}.smk-in{animation:smkIn .35s ease}@keyframes smkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.smk-plan-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}.smk-plan-left{display:flex;flex-direction:column;gap:18px}.smk-tabs{display:flex;flex-direction:column;gap:8px;margin-top:6px}.smk-tab{display:flex;align-items:center;min-height:52px;padding:12px 18px;border-radius:14px;border:1px solid rgba(46,64,95,.12);background:#f1f3f8;color:rgba(46,64,95,.62);font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}.smk-tab:hover{color:var(--ink)}.smk-tab[aria-selected="true"]{background:#2e405f;border-color:#2e405f;color:#fff}.smk-panel{background:#f3f5f9;border-radius:22px;padding:clamp(16px,2.5vw,28px)}.smk-draw svg{display:block;width:100%;height:auto;max-height:360px}.smk-panel-text{margin-top:16px !important;max-width:none}.smk-mv{transform:translate(var(--dx),var(--dy));transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.smk-ov{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.smk-fade{opacity:0;transition:opacity .6s .55s}.smk-off{transition:opacity .35s}.smk-rot{transform-box:view-box;transform-origin:120px 130px;transform:rotate(14deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.smk-air{opacity:0;transition:opacity .6s .6s}.smk-air path{animation:smkAir 1.4s linear infinite}@keyframes smkAir{to{stroke-dashoffset:-32}}.is-on .smk-mv,.is-on .smk-rot{transform:none}.is-on .smk-ov{transform:scaleY(.25)}.is-on .smk-fade,.is-on .smk-air{opacity:1}.is-on .smk-off{opacity:0}@media (prefers-reduced-motion:reduce){.smk-mv,.smk-ov,.smk-rot,.smk-fade,.smk-off,.smk-air{transition:none}.smk-air path{animation:none}}.smk-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.smk-ticks li{position:relative;padding-left:30px;font-size:16.5px;line-height:1.5;color:var(--ink)}.smk-ticks li::before{content:"";position:absolute;left:2px;top:4px;width:18px;height:18px;border-radius:50%;background:#e8f4ef}.smk-ticks li::after{content:"";position:absolute;left:8px;top:8px;width:5px;height:8px;border-right:2px solid #2f7f6f;border-bottom:2px solid #2f7f6f;transform:rotate(40deg)}.smk-media{border-radius:22px;overflow:hidden;background:#e8eef7}.smk-media img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.smk-video{background:#0d1626}.smk-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.smk-facts{margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.smk-facts div{background:#f3f5f9;border-radius:14px;padding:14px 16px}.smk-facts dt{font-size:13px;font-weight:700;color:rgba(46,64,95,.75)}.smk-facts dd{margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.4;color:var(--ink)}.smk-note{display:flex;gap:12px;align-items:flex-start;background:#f3f5f9;border-radius:14px;padding:14px 16px;color:var(--ink)}.smk-note svg{flex-shrink:0;margin-top:1px;color:var(--coral-text)}.smk-note p{margin:0;font-size:14.5px;line-height:1.55}.smk-steps-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(28px,4vw,56px);align-items:start}.smk-steps-left{padding-top:6px}.smk-step-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.smk-step{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:22px 22px 22px 16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px}.smk-step img{width:72px;height:72px;object-fit:contain}.smk-step-n{position:absolute;top:14px;right:18px;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--coral)}.smk-step h3{margin:0 0 6px;padding-right:26px;font-family:Sora,system-ui,sans-serif;font-size:18px;line-height:1.3;color:#fff}.smk-step p{margin:0;font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.82);text-wrap:pretty}.smk-dr-grid{align-items:start}.smk-talks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.smk-talks li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-top:1px solid rgba(46,64,95,.13)}.smk-talks li:last-child{border-bottom:1px solid rgba(46,64,95,.13)}.smk-talk-where{font-size:15px;color:rgba(46,64,95,.8)}.smk-talk-where strong{color:var(--ink)}.smk-talk-what{font-size:15.5px;line-height:1.5;color:var(--ink)}.smk-dr-fig{margin:0;display:flex;flex-direction:column;gap:12px}.smk-dr-img{border-radius:24px;overflow:hidden;background:#e9edf3;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center}.smk-dr-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}.smk-dr-fig figcaption{display:flex;flex-direction:column;gap:2px}.smk-dr-fig figcaption strong{font-family:Sora,system-ui,sans-serif;font-size:17px;color:var(--ink)}.smk-dr-fig figcaption span{font-size:14.5px;color:var(--coral-text)}.smk-view .smk-faq-sec{background:#fff;padding:clamp(40px,6vw,80px) 0}.smk-view .smk-faq-sec > .sqa-wrap{max-width:1440px;box-sizing:border-box;padding:0 clamp(20px,4.5vw,58px)}.smk-related{padding:0}.smk-rel-grid{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.smk-rel{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(46,64,95,.1);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:box-shadow .2s}.smk-rel:hover{box-shadow:0 20px 50px -30px rgba(46,64,95,.4)}.smk-rel img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.smk-rel > div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}.smk-rel h3{margin:0;font-family:Sora,system-ui,sans-serif;font-size:18px;color:var(--ink)}.smk-rel p{margin:0 0 6px;font-size:15px;line-height:1.5;color:var(--ink)}@media (max-width:1000px){.smk-steps-grid{grid-template-columns:1fr}}@media (max-width:900px){.smk-split,.smk-plan-grid{grid-template-columns:1fr}.smk-tabs{display:grid;grid-template-columns:1fr 1fr}.smk-tab{justify-content:center;text-align:center;padding:10px 10px;font-size:14.5px;line-height:1.3}.smk-dr-fig{max-width:420px}}@media (max-width:860px){.smk-signs-grid{grid-template-columns:1fr}.smk-sign-card{display:none}.smk-sign-ic{transform:rotate(45deg);margin-top:-4px}.smk-sign.is-open .smk-sign-ic{transform:rotate(225deg);margin-top:4px}.smk-sign.is-open .smk-sign-btn{border-radius:16px 16px 0 0}.smk-sign.is-open .smk-sign-body{display:block;background:#fff;color:var(--ink);border-radius:0 0 16px 16px;padding:0 18px 20px;animation:smkIn .3s ease}.smk-sign-body h3{display:none}.smk-sign-body .smk-sign-part:first-of-type{margin-top:0}}@media (max-width:760px){.smk-view{background:#faf8f5}.smk-body{padding-left:16px;padding-right:16px}.smk-sec{padding:26px 20px}.smk-h2{font-size:28px}.smk-p{font-size:16px}.smk-step-list{grid-template-columns:1fr}.smk-step{grid-template-columns:56px minmax(0,1fr);padding:18px 16px 18px 12px}.smk-step img{width:56px;height:56px}.smk-rel-grid{grid-template-columns:1fr;gap:10px}.smk-rel{flex-direction:row;align-items:stretch}.smk-rel img{width:110px;aspect-ratio:auto;height:auto;object-fit:cover;flex-shrink:0}.smk-rel > div{padding:14px 16px}.smk-facts{grid-template-columns:1fr 1fr}.smk-dr-img{aspect-ratio:1/1;max-height:340px}.smk-view .smk-faq-sec{background:#faf8f5}}.smk-hero .svd-hero-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:12px 0 0;padding:0 24px;box-sizing:border-box;border-radius:999px;background:#fff;color:#2e405f;font-size:15px;font-weight:700;text-decoration:none}.smk-hero .svd-hero-link:hover{background:#f1f3f8}@media (max-width:600px){.smk-hero .svd-hero-link{min-height:52px;margin:0;padding:0 20px}}@media (max-width:760px){.smk-view .sqa-book-grid{grid-template-columns:minmax(0,1fr)}.smk-view .sqa-book .sqa-wrap{padding:0 16px;box-sizing:border-box}.smk-view .sqa-seg{flex-wrap:wrap}.smk-view .sqa-seg label{flex:1 1 auto}}.smk-hero .svd-hero-ctas{display:grid}.smk-view .smt-faq-list details p{color:var(--ink)}@media (min-width:761px){.smk-view .smk-body{background:#fff}}@media (max-width:600px){.smk-hero .svd-hero-ctas{display:flex;flex-direction:column;gap:12px}.smk-hero .svd-hero-meta .nav-wa{display:none}.smk-hero .svd-hero-meta .hero-cta{width:100%;justify-content:center;padding:0 20px}.smk-hero h1{font-size:40px}}
+</style>
+<div id="view-smt-kids" class="smk-view" data-smk="kids" hidden>
+<div class="sqa smk">
+<section class="svd-hero svd-lean has-bg smk-hero" aria-label="Parents with their young child talking with a dentist" style="--svd-img:url(images/growth-family-wide.jpg)">
+  <div class="svd-hero-inner"><div class="svd-hero-text">
+    <nav class="svc-crumbs svd-crumbs"><a href="#home" class="nav-view-link svc-crumb-logo" data-view="home" aria-label="Go to homepage"><img src="uploads/0f0f2cd4e64644a97a72856b39d0b3e6.png" alt="DP Dental"></a><span class="sep" aria-hidden="true">/</span><a href="#services" class="nav-view-link" data-view="services">Services</a><span class="sep" aria-hidden="true">/</span><span class="current">Smartee Aligners for Children</span></nav>
+    <h1>Smartee Aligners for Children<br><em>in Singapore</em></h1>
+    <p class="svd-tagline">Clear aligners for children aged 3 to 16, planned by Dr Yue Weng Cheu around jaw growth, the bite, and how the tongue and lips rest.</p>
+    <div class="svd-hero-ctas">
+      <div class="svd-hero-meta hero-actions"><button class="nav-cta hero-cta" aria-label="Book An Appointment" style="min-width:205px;min-height:44px">Book An Appointment<svg class="hero-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></button><a class="nav-wa" href="https://wa.me/6581286913" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.95 1.52 5.67L.58 23.25l5.63-1.48a11.33 11.33 0 0 0 5.83 1.6h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03"/></svg>WhatsApp</a></div>
+      <a class="svd-hero-link nav-view-link" href="#service/svc-smartee" data-view="service-detail" data-service="svc-smartee">Aligners for teenagers and adults<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div></div>
+</section>
+<div class="smk-body">
+<div class="smk-sec smk-navy smk-signs" data-screen-label="What parents notice">
+  <div class="smk-signs-grid">
+    <div class="smk-signs-left">
+      <h2 class="smk-h2">What parents notice</h2>
+      <p class="smk-p smk-p-light">Tap a sign to see what is checked and what the plan does.</p>
+      <ul class="smk-sign-list"><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">01</span><span class="smk-sign-t">Mouth breathing, lips apart at rest</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Mouth breathing, lips apart at rest</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>How the lips close, whether the child breathes through the nose, where the tongue rests, and the shape of the palate.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p><strong>Lip and tongue exercises</strong> start with the first aligners. The aligners include a <strong>palatal piece</strong> that gives the tongue a place to rest. A blocked nose or large tonsils are referred to an <strong>ENT doctor</strong>.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">02</span><span class="smk-sign-t">Snoring or restless sleep</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Snoring or restless sleep</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>Sleep questions for the parents, where the lower jaw sits, and the shape of the arches.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>This is <strong>screening, not a diagnosis</strong>. Where the signs point to a sleep-breathing problem, the child is referred to a <strong>sleep doctor or ENT</strong>, and aligner planning runs alongside.</p></div><p class=smk-sign-more><a href="#sleep-quiz" class="nav-view-link smk-textlink" data-view="sleep-quiz" data-quiz="child">Child Sleep Quiz <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">03</span><span class="smk-sign-t">Crowded teeth, no room for the adult teeth</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Crowded teeth, no room for the adult teeth</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>The shape of the arches, and how much room there is for the adult teeth to come in.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>Room is looked for <strong>in the arch first</strong>, by restoring its shape. Teeth are removed only where clinically needed.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">04</span><span class="smk-sign-t">Deep bite, or a lower jaw that sits back</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Deep bite, or a lower jaw that sits back</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>Where the lower jaw sits, how far the upper front teeth cover the lower ones, and how the back teeth meet.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>Aligners with <strong>wings</strong> hold the lower jaw forward while the child grows, and the bite is <strong>levelled step by step</strong>.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">05</span><span class="smk-sign-t">Crossbite</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Crossbite</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>Whether upper teeth bite inside the lower ones, and whether the jaw shifts to one side to close.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>The plan aims for a bite the jaw can <strong>close into without shifting</strong>.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">06</span><span class="smk-sign-t">Thumb sucking or other habits</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Thumb sucking or other habits</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>The habit itself, where the tongue rests, and how the front teeth meet.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p><strong>Habit training starts first.</strong> The aligners follow once the child is ready.</p></div></div></li></ul>
+    </div>
+    <div class="smk-sign-card" aria-live="polite"></div>
+  </div>
+  <div class="smk-sec-cta"><button type="button" class="btn-primary smk-btn-light">Book An Appointment</button></div>
+</div><div class="smk-sec smk-card smk-plan" data-screen-label="How a child’s treatment is planned">
+  <div class="smk-plan-grid">
+    <div class="smk-plan-left">
+      <h2 class="smk-h2">How a child’s treatment is planned</h2>
+      <p class="smk-lead">The jaws, the bite and the muscles around them are planned <strong>together</strong>, not one after another.</p>
+      <div class="smk-tabs" role="tablist" aria-label="Parts of the plan"><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-kids-tab-arch" aria-controls="smk-kids-panel-arch">Arch shape</button><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-kids-tab-jaw" aria-controls="smk-kids-panel-jaw">Jaw position</button><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-kids-tab-bite" aria-controls="smk-kids-panel-bite">Bite depth</button><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-kids-tab-lips" aria-controls="smk-kids-panel-lips">Lips, tongue and breathing</button></div>
+    </div>
+    <div class="smk-panels"><div class="smk-panel" role="tabpanel" id="smk-kids-panel-arch" aria-labelledby="smk-kids-tab-arch" hidden><div class="smk-draw" data-draw="arch"></div><p class="smk-p smk-panel-text">A <strong>narrow upper arch</strong> leaves little room for the tongue and for the adult teeth. The plan <strong>restores the shape of the arch</strong>, so the tongue has room to rest against the palate.</p></div><div class="smk-panel" role="tabpanel" id="smk-kids-panel-jaw" aria-labelledby="smk-kids-tab-jaw" hidden><div class="smk-draw" data-draw="jaw"></div><p class="smk-p smk-panel-text">Where the <strong>lower jaw sits back</strong>, wings on the aligners hold it in a forward position <strong>while the child grows</strong>.</p></div><div class="smk-panel" role="tabpanel" id="smk-kids-panel-bite" aria-labelledby="smk-kids-tab-bite" hidden><div class="smk-draw" data-draw="bite"></div><p class="smk-p smk-panel-text">A <strong>deep bite</strong> can hold the lower jaw back. The bite is <strong>levelled in stages</strong> to give the lower jaw room.</p></div><div class="smk-panel" role="tabpanel" id="smk-kids-panel-lips" aria-labelledby="smk-kids-tab-lips" hidden><div class="smk-draw" data-draw="lips"></div><p class="smk-p smk-panel-text">Four habits are trained <strong>alongside the aligners</strong>: lips closed, tongue up, breathing through the nose, and swallowing with the tongue up. A myofunctional therapist joins the plan where needed.</p></div></div>
+  </div>
+</div><div class="smk-sec smk-card smk-why" data-screen-label="Why Dr Yue uses Smartee aligners">
+  <div class="smk-split">
+    <div class="smk-stack">
+      <h2 class="smk-h2">Why Dr Yue uses Smartee aligners</h2>
+      <p class="smk-p">Smartee’s aligner system for children builds what a growing child’s plan needs <strong>into the aligners</strong>:</p><ul class="smk-ticks"><li><strong>Wings</strong> that hold the lower jaw forward</li><li>A <strong>palatal piece</strong> that gives the tongue a place to rest</li><li>A <strong>lip bumper</strong> that holds the lips away from the front teeth</li></ul><p class="smk-p">Dr Yue helped Smartee <strong>develop this system for children</strong>.</p>
+      
+      <div class="smk-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Disclosure: Dr Yue is a member of Smartee’s Research and Development Team for sleep-related breathing disorders and a clinical lead in the development of Smartee AG KIDS.</p></div>
+    </div>
+    <div class="smk-media smk-video"><video src="images/smartee-dr-yue-sm.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Smartee animation of clear aligners for growing children"></video></div>
+  </div>
+</div><div class="smk-sec smk-navy smk-steps" data-screen-label="How treatment works">
+  <div class="smk-steps-grid">
+    <div class="smk-stack smk-steps-left">
+      <h2 class="smk-h2">How treatment works</h2>
+      <p class="smk-p smk-p-light">From the first visit to retainers.</p>
+      <div><button type="button" class="btn-primary smk-btn-light">Book An Appointment</button></div>
+    </div>
+    <ol class="smk-step-list"><li class="smk-step"><span class="smk-step-n">01</span><img src="images/steps/consultation.png" alt="" loading="lazy"><div><h3>First visit</h3><p>What the family has noticed comes first, then questions about sleep and habits, and an exam of the teeth, jaws, tongue, lips and breathing.</p></div></li><li class="smk-step"><span class="smk-step-n">02</span><img src="images/steps/records.png" alt="" loading="lazy"><div><h3>Records</h3><p>A scan, photos and X-rays, with the bite recorded in the position the plan is built on.</p></div></li><li class="smk-step"><span class="smk-step-n">03</span><img src="images/steps/treatment-plan.png" alt="" loading="lazy"><div><h3>Plan with the family</h3><p>The child’s own scan and photos are gone through with the parents, and each person’s part is agreed: dentist, therapist, child and family.</p></div></li><li class="smk-step"><span class="smk-step-n">04</span><img src="images/steps/aligners.png" alt="" loading="lazy"><div><h3>Aligners and exercises</h3><p>Aligners are worn all day and all night, out only to eat and brush. The exercises start at the same time.</p></div></li><li class="smk-step"><span class="smk-step-n">05</span><img src="images/steps/reviews.png" alt="" loading="lazy"><div><h3>Reviews</h3><p>The teeth, bite, growth and habits are checked, with more aligners where needed.</p></div></li><li class="smk-step"><span class="smk-step-n">06</span><img src="images/steps/retainers.png" alt="" loading="lazy"><div><h3>Retainers</h3><p>Retainers hold the teeth in place while the new habits settle.</p></div></li></ol>
+  </div>
+</div><div class="smk-sec smk-card smk-dr" data-screen-label="About Dr Yue Weng Cheu">
+  <div class="smk-split smk-dr-grid">
+    <div class="smk-stack">
+      <h2 class="smk-h2">About Dr Yue Weng Cheu</h2>
+      <p class="smk-p">Dr Yue Weng Cheu (BDS, FRACDS, MJDF RCSEng) is a dentist in Singapore and the Founder and Clinical Director of DP Dental. He has practised clear aligner therapy for 20 years, and his clinical work spans craniofacial growth guidance, dental sleep medicine and orofacial myofunctional therapy. He developed the Linguadontics approach, which centres on tongue posture, lip seal and nasal breathing.</p>
+      <h3 class="smk-h3">Recent talks to dentists</h3>
+      <ul class="smk-talks"><li><span class="smk-talk-where"><strong>Kuala Lumpur</strong> August 2026</span><span class="smk-talk-what">Keynote at the Malaysian launch of Smartee’s aligner system for children</span></li><li><span class="smk-talk-where"><strong>Bangkok</strong> August 2026</span><span class="smk-talk-what">Clinical course for dentists</span></li><li><span class="smk-talk-where"><strong>Hong Kong</strong> August 2026</span><span class="smk-talk-what">Opening talk at the CHAOM Annual Conference, on tongue posture, breathing and jaw joint health</span></li><li><span class="smk-talk-where"><strong>Palma de Mallorca</strong> September 2026</span><span class="smk-talk-what">Speaker at the Smartee European Summit</span></li><li><span class="smk-talk-where"><strong>Japan</strong> November 2026</span><span class="smk-talk-what">Japanese launch of Smartee’s aligner system for children</span></li></ul>
+      <a href="#about" class="nav-view-link smk-textlink" data-view="about">Meet the team <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <figure class="smk-dr-fig"><div class="smk-dr-img"><img src="images/tmd-dr-yue.webp" alt="Dr Yue Weng Cheu" loading="lazy"></div>
+      <figcaption><strong>Dr Yue Weng Cheu</strong><span>Founder &amp; Clinical Director</span></figcaption></figure>
+  </div>
+</div>
+</div>
+<section class="sqa-sec smk-faq-sec" data-screen-label="Frequently Asked Questions">
+  <div class="sqa-wrap smt-faq">
+    <div class="smt-faq-side">
+      <h2 class="sqa-h2" style="margin:0">Frequently Asked Questions</h2>
+      <div class="smt-faq-card">
+        <img src="images/team-yue.jpg" alt="Dr Yue Weng Cheu" class="smt-faq-av">
+        <h3>Still unsure?</h3>
+        <p>Talk to the team at DP Dental Orchard by phone or WhatsApp.</p>
+        <div class="smt-faq-btns"><a href="tel:+6562193082" class="smt-faq-call"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Call 6219 3082</a><a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="smt-faq-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.95 1.52 5.67L.58 23.25l5.63-1.48a11.33 11.33 0 0 0 5.83 1.6h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03"/></svg>WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="smt-faq-list"><details open><summary>From what age can children start?</summary><p>Smartee’s aligner system for children is used from <strong>age 3 to 16</strong>. Whether a child is ready, including whether they can wear the aligners and do the exercises, is decided at the first visit.</p></details><details><summary>Why start while a child is still growing?</summary><p>While the jaws are still growing, treatment can guide how they develop as well as straighten the teeth. Whether starting early suits a particular child is decided at a consultation.</p></details><details><summary>The family dentist said to wait for the adult teeth. Why look earlier?</summary><p>Waiting for the adult teeth is a common approach when the only concern is how straight the teeth are. When there are other signs, such as mouth breathing, snoring, a narrow palate or no gaps between the baby teeth, an earlier check looks at how the jaws are growing. An early check does not always lead to treatment.</p></details><details><summary>Can aligners treat snoring or sleep apnoea?</summary><p>No. Aligners are not a treatment for snoring or sleep apnoea. Where screening points to a sleep-breathing problem, the child is referred to a sleep doctor or ENT, and aligner planning runs alongside medical care. See <a class="nav-view-link smk-inline" href="#service/svc-sleep-apnoea" data-view="service-detail" data-service="svc-sleep-apnoea">Sleep Apnoea &amp; Snoring</a>.</p></details><details><summary>How long does treatment take?</summary><p><strong>About two years</strong> for most children. Some children need a second phase as the adult teeth come in.</p></details><details><summary>How much does treatment cost?</summary><p>The fee depends on what the plan includes, and is <strong>confirmed after the first visit</strong>, before treatment starts.</p></details></div>
+  </div>
+</section>
+<div class="smk-body smk-body-end"><div class="smk-sec smk-related" data-screen-label="Related treatments">
+  <h2 class="smk-h2">Related treatments</h2>
+  <div class="smk-rel-grid"><a class="smk-rel nav-view-link" href="#service/svc-omt" data-view="service-detail" data-service="svc-omt"><img src="images/myofunctional-asian.jpg" alt="Dentist and child practising tongue and mouth exercises together" loading="lazy"><div><h3>Myofunctional Therapy</h3><p>Tongue, lip and breathing habits.</p><span class="smk-textlink">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="smk-rel nav-view-link" href="#service/svc-kids" data-view="service-detail" data-service="svc-kids"><img src="images/kids-dentistry.jpg" alt="Smiling young girl brushing her teeth" loading="lazy"><div><h3>Kids’ Dentistry</h3><p>Check-ups from the first tooth.</p><span class="smk-textlink">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="smk-rel nav-view-link" href="#service/svc-sleep-apnoea" data-view="service-detail" data-service="svc-sleep-apnoea"><img src="images/home-sleep-apnoea-v2.jpg" alt="A woman lying awake in bed while her partner sleeps with his mouth open" loading="lazy"><div><h3>Sleep Apnoea &amp; Snoring</h3><p>Sleep screening and oral appliances.</p><span class="smk-textlink">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+</div></div>
+<section class="sqa-book" id="smk-kids-book" data-screen-label="Book a children’s aligner consultation">
+  <div class="sqa-wrap sqa-book-grid">
+    <div class="sqa-stack">
+      <h2 class="sqa-h2">Book a children’s aligner consultation</h2>
+      <p class="sqa-p">Consultations are at DP Dental Orchard, 9 Scotts Road, #07-01 Scotts Medical Center. Call <a href="tel:+6562193082" style="color:#fff">6219 3082</a> or WhatsApp <a href="https://wa.me/6581286913" target="_blank" rel="noopener" style="color:#fff">8128 6913</a>.</p>
+    </div>
+    <form class="sqa-book-form smk-form" id="smk-kids-form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <div class="sqa-fields">
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <fieldset><legend>Who the appointment is for</legend><div class="sqa-seg"><label><input type="radio" name="who" value="Child" checked> Child</label><label><input type="radio" name="who" value="Teenager"> Teenager</label><label><input type="radio" name="who" value="Adult"> Adult</label></div></fieldset>
+      <p class="sqa-err" data-smk-err hidden></p>
+      <button type="submit" class="btn-primary" style="align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700">Book An Appointment</button>
+    </form>
+  </div>
+</section>
+</div>
+</div>
+<div id="view-smt-adult" class="smk-view" data-smk="adult" hidden>
+<div class="sqa smk">
+<section class="svd-hero svd-lean has-bg smk-hero" aria-label="Adult holding a clear aligner" style="--svd-img:url(images/onesmile-mirror.jpg)">
+  <div class="svd-hero-inner"><div class="svd-hero-text">
+    <nav class="svc-crumbs svd-crumbs"><a href="#home" class="nav-view-link svc-crumb-logo" data-view="home" aria-label="Go to homepage"><img src="uploads/0f0f2cd4e64644a97a72856b39d0b3e6.png" alt="DP Dental"></a><span class="sep" aria-hidden="true">/</span><a href="#services" class="nav-view-link" data-view="services">Services</a><span class="sep" aria-hidden="true">/</span><span class="current">Smartee Aligners</span></nav>
+    <h1>Smartee Aligners<br><em>in Singapore</em></h1>
+    <p class="svd-tagline">Clear aligners for teenagers and adults, planned by Dr Yue Weng Cheu around the bite, the jaw joints, and how the tongue and lips rest.</p>
+    <div class="svd-hero-ctas">
+      <div class="svd-hero-meta hero-actions"><button class="nav-cta hero-cta" aria-label="Book An Appointment" style="min-width:205px;min-height:44px">Book An Appointment<svg class="hero-cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></button><a class="nav-wa" href="https://wa.me/6581286913" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.95 1.52 5.67L.58 23.25l5.63-1.48a11.33 11.33 0 0 0 5.83 1.6h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03"/></svg>WhatsApp</a></div>
+      <a class="svd-hero-link nav-view-link" href="#service/svc-smartee-kids" data-view="service-detail" data-service="svc-smartee-kids">Aligners for children<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div></div>
+</section>
+<div class="smk-body">
+<div class="smk-sec smk-navy smk-signs" data-screen-label="What brings adults in">
+  <div class="smk-signs-grid">
+    <div class="smk-signs-left">
+      <h2 class="smk-h2">What brings adults in</h2>
+      <p class="smk-p smk-p-light">Tap a reason to see what is checked and what the plan does.</p>
+      <ul class="smk-sign-list"><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">01</span><span class="smk-sign-t">Crowded or crooked teeth</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Crowded or crooked teeth</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>The shape of the arches, how much room the teeth have, and where the tongue rests.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>Room is looked for <strong>in the arch first</strong>. The tooth movements are planned on a <strong>digital scan</strong>, with lip and tongue exercises alongside where needed.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">02</span><span class="smk-sign-t">Teeth that moved after earlier braces</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Teeth that moved after earlier braces</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>How the retainer was worn and for how long, resting habits that press on the teeth, such as lips apart at rest or a tongue that rests low, and how the upper and lower teeth meet.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>The plan looks at <strong>what moved the teeth</strong>, as well as the teeth themselves. Retainers and daily habits hold the result afterwards.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">03</span><span class="smk-sign-t">Told teeth need to be removed</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Told teeth need to be removed</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>How much room the upper and lower jaws have, where the tongue rests, and how much space it has.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>Removing teeth is still the right plan in some cases. In others, where clinically suitable, <strong>room can be made by developing the arch</strong>.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">04</span><span class="smk-sign-t">Straight teeth, but the bite feels off</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Straight teeth, but the bite feels off</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>How the back teeth meet, where the lower jaw sits when the jaw muscles are relaxed, and whether the jaw shifts to one side when the teeth close.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>Straight teeth and a comfortable bite are two different goals. Where the bite is the concern, <strong>the jaw position is measured</strong> before the tooth movements are planned.</p></div></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">05</span><span class="smk-sign-t">Jaw clicking, pain or grinding</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Jaw clicking, pain or grinding</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>How the jaw opens and closes, the jaw joints and chewing muscles, and any wear on the teeth.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>Jaw pain is <strong>settled first</strong>, before any teeth move. The bite is then planned around a <strong>comfortable jaw position</strong>.</p></div><p class=smk-sign-more><a class="nav-view-link smk-textlink" href="#service/svc-tmj" data-view="service-detail" data-service="svc-tmj">TMJ Treatment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></li><li class="smk-sign"><button type="button" class="smk-sign-btn" aria-expanded="false"><span class="smk-sign-n">06</span><span class="smk-sign-t">Mouth breathing or snoring</span><span class="smk-sign-ic" aria-hidden="true"></span></button><div class="smk-sign-body"><h3>Mouth breathing or snoring</h3><div class="smk-sign-part"><p class="smk-sign-lbl">What is checked</p><p>Sleep questions, where the lower jaw sits, the shape of the arches and where the tongue rests.</p></div><div class="smk-sign-part"><p class="smk-sign-lbl">What the plan does</p><p>This is <strong>screening, not a diagnosis</strong>. Where needed, the referral goes to a <strong>sleep doctor or ENT</strong>, and aligner planning runs alongside.</p></div><p class=smk-sign-more><a class="nav-view-link smk-textlink" href="#service/svc-sleep-apnoea" data-view="service-detail" data-service="svc-sleep-apnoea">Sleep Apnoea &amp; Snoring <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div></li></ul>
+    </div>
+    <div class="smk-sign-card" aria-live="polite"></div>
+  </div>
+  <div class="smk-sec-cta"><button type="button" class="btn-primary smk-btn-light">Book An Appointment</button></div>
+</div><div class="smk-sec smk-card smk-plan" data-screen-label="How an adult case is planned">
+  <div class="smk-plan-grid">
+    <div class="smk-plan-left">
+      <h2 class="smk-h2">How an adult case is planned</h2>
+      <p class="smk-lead"><strong>The jaw position comes first, then the teeth.</strong> The bite, the arches and the muscles are planned together.</p>
+      <div class="smk-tabs" role="tablist" aria-label="Parts of the plan"><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-adult-tab-jaw" aria-controls="smk-adult-panel-jaw">Jaw position</button><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-adult-tab-arch" aria-controls="smk-adult-panel-arch">Arch shape</button><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-adult-tab-bite" aria-controls="smk-adult-panel-bite">Bite</button><button type="button" role="tab" class="smk-tab" aria-selected="false" id="smk-adult-tab-lips" aria-controls="smk-adult-panel-lips">Lips and tongue</button></div>
+    </div>
+    <div class="smk-panels"><div class="smk-panel" role="tabpanel" id="smk-adult-panel-jaw" aria-labelledby="smk-adult-tab-jaw" hidden><div class="smk-draw" data-draw="jaw"></div><p class="smk-p smk-panel-text">The bite is recorded <strong>standing</strong>, in the position the plan is built on. Where there is jaw pain or the jaw sits off-centre, the jaw position is <strong>measured</strong> before any teeth move.</p></div><div class="smk-panel" role="tabpanel" id="smk-adult-panel-arch" aria-labelledby="smk-adult-tab-arch" hidden><div class="smk-draw" data-draw="arch"></div><p class="smk-p smk-panel-text">Where the arch is narrow, the plan <strong>restores its shape</strong>, which makes room for the teeth and the tongue.</p></div><div class="smk-panel" role="tabpanel" id="smk-adult-panel-bite" aria-labelledby="smk-adult-tab-bite" hidden><div class="smk-draw" data-draw="bite"></div><p class="smk-p smk-panel-text">Where the bite is deep or uneven, the aligners can carry <strong>pads that support the bite</strong> while it is levelled.</p></div><div class="smk-panel" role="tabpanel" id="smk-adult-panel-lips" aria-labelledby="smk-adult-tab-lips" hidden><div class="smk-draw" data-draw="lips"></div><p class="smk-p smk-panel-text"><strong>Exercises for the lips and tongue</strong> run alongside the aligners where needed, so the muscles support the new tooth positions.</p></div></div>
+  </div>
+</div><div class="smk-sec smk-card smk-why" data-screen-label="Why Dr Yue uses Smartee aligners">
+  <div class="smk-split">
+    <div class="smk-stack">
+      <h2 class="smk-h2">Why Dr Yue uses Smartee aligners</h2>
+      <p class="smk-p">Smartee aligners can carry features for <strong>the bite and the jaw</strong> as well as the teeth, such as <strong>wings</strong> that hold the lower jaw in the planned position and <strong>pads</strong> that support the height of the bite. Dr Yue decides which features a case needs.</p>
+      <dl class="smk-facts"><div><dt>Made by</dt><dd>Smartee Denti-Technology, Shanghai</dd></div><div><dt>Company founded</dt><dd>2004</dd></div><div><dt>At DP Dental</dt><dd>Used for all new clear aligner cases since about 2024</dd></div><div><dt>How each set is made</dt><dd>From a plan set by the dentist on a digital scan of the teeth</dd></div></dl>
+      <div class="smk-note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><p>Disclosure: Dr Yue is a member of Smartee’s Research and Development Team for sleep-related breathing disorders and a clinical lead in the development of Smartee AG KIDS.</p></div>
+    </div>
+    <div class="smk-media"><img src="images/smartee-dentist-aligner.jpg" alt="Dentist showing a patient a clear aligner on a dental model" loading="lazy"></div>
+  </div>
+</div><div class="smk-sec smk-navy smk-steps" data-screen-label="How treatment works">
+  <div class="smk-steps-grid">
+    <div class="smk-stack smk-steps-left">
+      <h2 class="smk-h2">How treatment works</h2>
+      <p class="smk-p smk-p-light">From the first visit to retainers.</p>
+      <div><button type="button" class="btn-primary smk-btn-light">Book An Appointment</button></div>
+    </div>
+    <ol class="smk-step-list"><li class="smk-step"><span class="smk-step-n">01</span><img src="images/steps/consultation.png" alt="" loading="lazy"><div><h3>First visit</h3><p>The teeth, bite, jaw comfort, tongue, posture and breathing are examined. Any gum care or fillings needed are planned alongside.</p></div></li><li class="smk-step"><span class="smk-step-n">02</span><img src="images/steps/records.png" alt="" loading="lazy"><div><h3>Records</h3><p>A scan of the teeth and palate, photos and X-rays, with the bite recorded standing.</p></div></li><li class="smk-step"><span class="smk-step-n">03</span><img src="images/steps/treatment-plan.png" alt="" loading="lazy"><div><h3>Jaw measurement</h3><p>Where there is jaw pain or the jaw sits off-centre, the jaw position is measured before the plan is set.</p></div></li><li class="smk-step"><span class="smk-step-n">04</span><img src="images/steps/aligners.png" alt="" loading="lazy"><div><h3>Aligners</h3><p>Worn all day and all night, out only to eat and brush. Lip and tongue exercises run alongside where needed.</p></div></li><li class="smk-step"><span class="smk-step-n">05</span><img src="images/steps/reviews.png" alt="" loading="lazy"><div><h3>Reviews and refinements</h3><p>Progress is checked at the clinic, with further aligners where the teeth need more adjustment.</p></div></li><li class="smk-step"><span class="smk-step-n">06</span><img src="images/steps/retainers.png" alt="" loading="lazy"><div><h3>Retainers</h3><p>Retainers hold the teeth in place, and daily habits support the result.</p></div></li></ol>
+  </div>
+</div><div class="smk-sec smk-card smk-dr" data-screen-label="About Dr Yue Weng Cheu">
+  <div class="smk-split smk-dr-grid">
+    <div class="smk-stack">
+      <h2 class="smk-h2">About Dr Yue Weng Cheu</h2>
+      <p class="smk-p">Dr Yue Weng Cheu (BDS, FRACDS, MJDF RCSEng) is a dentist in Singapore and the Founder and Clinical Director of DP Dental. He has practised clear aligner therapy for 20 years, and his clinical work spans craniofacial growth guidance, dental sleep medicine and orofacial myofunctional therapy. He developed the Linguadontics approach, which centres on tongue posture, lip seal and nasal breathing.</p>
+      <h3 class="smk-h3">Recent talks to dentists</h3>
+      <ul class="smk-talks"><li><span class="smk-talk-where"><strong>Kuala Lumpur</strong> August 2026</span><span class="smk-talk-what">Keynote at the Malaysian launch of Smartee’s aligner system for children</span></li><li><span class="smk-talk-where"><strong>Bangkok</strong> August 2026</span><span class="smk-talk-what">Clinical course for dentists</span></li><li><span class="smk-talk-where"><strong>Hong Kong</strong> August 2026</span><span class="smk-talk-what">Opening talk at the CHAOM Annual Conference, on tongue posture, breathing and jaw joint health</span></li><li><span class="smk-talk-where"><strong>Palma de Mallorca</strong> September 2026</span><span class="smk-talk-what">Speaker at the Smartee European Summit</span></li><li><span class="smk-talk-where"><strong>Japan</strong> November 2026</span><span class="smk-talk-what">Japanese launch of Smartee’s aligner system for children</span></li></ul>
+      <a href="#about" class="nav-view-link smk-textlink" data-view="about">Meet the team <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <figure class="smk-dr-fig"><div class="smk-dr-img"><img src="images/tmd-dr-yue.webp" alt="Dr Yue Weng Cheu" loading="lazy"></div>
+      <figcaption><strong>Dr Yue Weng Cheu</strong><span>Founder &amp; Clinical Director</span></figcaption></figure>
+  </div>
+</div>
+</div>
+<section class="sqa-sec smk-faq-sec" data-screen-label="Frequently Asked Questions">
+  <div class="sqa-wrap smt-faq">
+    <div class="smt-faq-side">
+      <h2 class="sqa-h2" style="margin:0">Frequently Asked Questions</h2>
+      <div class="smt-faq-card">
+        <img src="images/team-yue.jpg" alt="Dr Yue Weng Cheu" class="smt-faq-av">
+        <h3>Still unsure?</h3>
+        <p>Talk to the team at DP Dental Orchard by phone or WhatsApp.</p>
+        <div class="smt-faq-btns"><a href="tel:+6562193082" class="smt-faq-call"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>Call 6219 3082</a><a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="smt-faq-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.3 11.3 0 0 0 12.04.72C5.78.72.68 5.82.68 12.08c0 2 .52 3.95 1.52 5.67L.58 23.25l5.63-1.48a11.33 11.33 0 0 0 5.83 1.6h.01c6.26 0 11.36-5.1 11.36-11.36 0-3.03-1.18-5.89-3.33-8.03"/></svg>WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="smt-faq-list"><details open><summary>What about meals, coffee and tea?</summary><p>Aligners come out for meals and for any drink other than water. The teeth are brushed or rinsed before the aligners go back in, so food and drink do not sit trapped against the teeth. Hot drinks can also warp the plastic.</p></details><details><summary>Does it hurt? Does it affect speech?</summary><p>Some people feel pressure or tightness for a day or two after changing to a new set. Speech can sound slightly different for the first few days with the aligners in, while the tongue gets used to them.</p></details><details><summary>Can other people see them?</summary><p>The trays are clear plastic. Small tooth-coloured bumps called attachments may be bonded to some teeth to help them move. Where a case uses bite or jaw features such as wings, these are easier to see up close.</p></details><details><summary>Will teeth need to be removed?</summary><p>Removing teeth is the right plan in some cases. In others, where clinically suitable, room can be made by developing the arch instead. Whether any tooth needs removing is decided at the consultation.</p></details><details><summary>Is there an age limit?</summary><p>No upper age limit is set, and teeth can move at any age. The health of the gums and the bone around the teeth is checked at the consultation, because it affects whether aligners suit a case.</p></details><details><summary>How much does treatment cost?</summary><p>The fee depends on what the plan includes, and is <strong>confirmed after the consultation</strong>, before treatment starts.</p></details></div>
+  </div>
+</section>
+<div class="smk-body smk-body-end"><div class="smk-sec smk-related" data-screen-label="Related treatments">
+  <h2 class="smk-h2">Related treatments</h2>
+  <div class="smk-rel-grid"><a class="smk-rel nav-view-link" href="#service/svc-tmj" data-view="service-detail" data-service="svc-tmj"><img src="images/hero-mobile-toothache.jpg" alt="Woman holding her jaw in discomfort" loading="lazy"><div><h3>TMJ Treatment</h3><p>Jaw pain and tension.</p><span class="smk-textlink">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="smk-rel nav-view-link" href="#service/svc-omt" data-view="service-detail" data-service="svc-omt"><img src="images/myofunctional-asian.jpg" alt="Dentist and child practising tongue and mouth exercises together" loading="lazy"><div><h3>Myofunctional Therapy</h3><p>Tongue, lip and breathing habits.</p><span class="smk-textlink">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a><a class="smk-rel nav-view-link" href="#service/svc-sleep-apnoea" data-view="service-detail" data-service="svc-sleep-apnoea"><img src="images/home-sleep-apnoea-v2.jpg" alt="A woman lying awake in bed while her partner sleeps with his mouth open" loading="lazy"><div><h3>Sleep Apnoea &amp; Snoring</h3><p>Sleep screening and oral appliances.</p><span class="smk-textlink">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+</div></div>
+<section class="sqa-book" id="smk-adult-book" data-screen-label="Book a clear aligner consultation">
+  <div class="sqa-wrap sqa-book-grid">
+    <div class="sqa-stack">
+      <h2 class="sqa-h2">Book a clear aligner consultation</h2>
+      <p class="sqa-p">Consultations are at DP Dental Orchard, 9 Scotts Road, #07-01 Scotts Medical Center. Call <a href="tel:+6562193082" style="color:#fff">6219 3082</a> or WhatsApp <a href="https://wa.me/6581286913" target="_blank" rel="noopener" style="color:#fff">8128 6913</a>.</p>
+    </div>
+    <form class="sqa-book-form smk-form" id="smk-adult-form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <div class="sqa-fields">
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <fieldset><legend>Who the appointment is for</legend><div class="sqa-seg"><label><input type="radio" name="who" value="Child"> Child</label><label><input type="radio" name="who" value="Teenager"> Teenager</label><label><input type="radio" name="who" value="Adult" checked> Adult</label></div></fieldset>
+      <p class="sqa-err" data-smk-err hidden></p>
+      <button type="submit" class="btn-primary" style="align-self:flex-start;border:0;cursor:pointer;font:inherit;font-weight:700">Book An Appointment</button>
+    </form>
+  </div>
+</section>
+</div>
+</div>
+<template id="smk-draws"><div data-k="arch"><svg viewBox="0 0 320 260" role="img" aria-label="Upper arch seen from below, changing from a narrow shape to a restored shape with room for the tongue"><polyline points="97.4,184.0 95.7,174.1 94.6,164.1 94.0,153.9 94.1,143.7 94.8,133.6 96.0,123.6 97.8,113.8 100.2,104.4 103.1,95.3 106.5,86.8 110.4,78.8 114.7,71.4 119.4,64.8 124.5,58.9 130.0,53.8 135.6,49.6 141.5,46.3 147.6,43.9 153.8,42.5 160.0,42.0 166.2,42.5 172.4,43.9 178.5,46.3 184.4,49.6 190.0,53.8 195.5,58.9 200.6,64.8 205.3,71.4 209.6,78.8 213.5,86.8 216.9,95.3 219.8,104.4 222.2,113.8 224.0,123.6 225.2,133.6 225.9,143.7 226.0,153.9 225.4,164.1 224.3,174.1 222.6,184.0" fill="none" stroke="#9aa6ba" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/><g class="smk-mv" style="--dx:0px;--dy:26px"><ellipse cx="160" cy="126" rx="40" ry="50" fill="#ee7462" fill-opacity=".18" stroke="#ee7462" stroke-width="2"/><text x="160" y="130" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700" fill="#c4513f">Tongue</text></g><g class="smk-mv" style="--dx:24.7px;--dy:0px"><rect x="60.7" y="174.0" width="24" height="20" rx="8.3" transform="rotate(-105.8 72.7 184.0)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:26.0px;--dy:0px"><rect x="57.0" y="143.6" width="22" height="19" rx="7.9" transform="rotate(-91.4 68.0 153.1)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:25.1px;--dy:0px"><rect x="62.1" y="114.0" width="18" height="16" rx="6.7" transform="rotate(-77.1 71.1 122.0)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:22.1px;--dy:0px"><rect x="74.2" y="86.3" width="15" height="14" rx="5.8" transform="rotate(-62.3 81.7 93.3)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:17.3px;--dy:0px"><rect x="92.3" y="63.3" width="13" height="12" rx="5.0" transform="rotate(-46.3 98.8 69.3)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:11.0px;--dy:0px"><rect x="115.1" y="46.6" width="12" height="11" rx="4.6" transform="rotate(-28.7 121.1 52.1)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:3.8px;--dy:0px"><rect x="141.2" y="38.1" width="11" height="10" rx="4.2" transform="rotate(-9.8 146.7 43.1)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-3.8px;--dy:0px"><rect x="167.8" y="38.1" width="11" height="10" rx="4.2" transform="rotate(9.8 173.3 43.1)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-11.0px;--dy:0px"><rect x="192.9" y="46.6" width="12" height="11" rx="4.6" transform="rotate(28.7 198.9 52.1)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-17.3px;--dy:0px"><rect x="214.7" y="63.3" width="13" height="12" rx="5.0" transform="rotate(46.3 221.2 69.3)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-22.1px;--dy:0px"><rect x="230.8" y="86.3" width="15" height="14" rx="5.8" transform="rotate(62.3 238.3 93.3)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-25.1px;--dy:0px"><rect x="239.9" y="114.0" width="18" height="16" rx="6.7" transform="rotate(77.1 248.9 122.0)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-26.0px;--dy:0px"><rect x="241.0" y="143.6" width="22" height="19" rx="7.9" transform="rotate(91.4 252.0 153.1)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g class="smk-mv" style="--dx:-24.7px;--dy:0px"><rect x="235.3" y="174.0" width="24" height="20" rx="8.3" transform="rotate(105.8 247.3 184.0)" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><g font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700"><line x1="40" y1="244" x2="64" y2="244" stroke="#9aa6ba" stroke-width="2.5" stroke-dasharray="4 4"/><text x="72" y="248" fill="#6b7a93">Narrow arch</text><line x1="170" y1="244" x2="194" y2="244" stroke="#2e405f" stroke-width="3"/><text x="202" y="248" fill="#2e405f">Restored shape</text></g></svg></div><div data-k="jaw"><svg viewBox="0 0 320 260" role="img" aria-label="Side view of the jaws, with the lower jaw moving from a set-back position to a forward position"><g transform="translate(-26 0)" opacity=".55"><path d="M40 52 L 60 50 L 74 122 C 120 132, 196 130, 252 120 L 258 140 C 206 170, 112 176, 64 164 C 54 150, 48 110, 40 52 Z" fill="none" stroke="#9aa6ba" stroke-width="2.5" stroke-dasharray="5 6"/></g><g class="smk-mv" style="--dx:-26px;--dy:0px"><path d="M40 52 L 60 50 L 74 122 C 120 132, 196 130, 252 120 L 258 140 C 206 170, 112 176, 64 164 C 54 150, 48 110, 40 52 Z" fill="#fff" stroke="#2e405f" stroke-width="2.2" stroke-linejoin="round"/><rect x="80" y="118" width="18" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="103" y="118" width="18" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="126" y="118" width="18" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="149" y="118" width="18" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="172" y="118" width="18" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="195" y="118" width="18" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="218" y="118" width="15" height="18" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="241" y="112" width="15" height="24" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/></g><path d="M36 64 C 90 34, 214 30, 268 62 L 270 96 C 214 92, 96 92, 46 100 Z" fill="#e9eef6" stroke="#2e405f" stroke-width="2.2" stroke-linejoin="round"/><rect x="78" y="94" width="18" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="101" y="94" width="18" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="124" y="94" width="18" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="147" y="94" width="18" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="170" y="94" width="18" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="193" y="94" width="18" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="216" y="94" width="15" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><rect x="239" y="94" width="15" height="22" rx="6" fill="#fff" stroke="#2e405f" stroke-width="2"/><g class="smk-fade"><path d="M150 196 H 214" stroke="#ee7462" stroke-width="3" stroke-linecap="round"/><path d="M204 186 L 216 196 L 204 206" fill="none" stroke="#ee7462" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700"><line x1="40" y1="244" x2="64" y2="244" stroke="#9aa6ba" stroke-width="2.5" stroke-dasharray="4 4"/><text x="72" y="248" fill="#6b7a93">Set back</text><line x1="170" y1="244" x2="194" y2="244" stroke="#2e405f" stroke-width="3"/><text x="202" y="248" fill="#2e405f">Held forward</text></g></svg></div><div data-k="bite"><svg viewBox="0 0 320 260" role="img" aria-label="Upper and lower front teeth from the side, with a deep overlap that reduces as the bite is levelled"><path d="M92 28 H 228 V 70 C 200 78, 120 78, 92 70 Z" fill="#f6d9d3"/><path d="M80 212 C 110 202, 190 202, 220 212 V 256 H 80 Z" fill="#f6d9d3"/><g class="smk-mv" style="--dx:0px;--dy:-66px"><path d="M126 254 C 114 254, 108 242, 108 226 L 110 178 C 110 162, 118 152, 128 150 C 138 154, 144 164, 144 178 L 146 226 C 146 242, 140 254, 126 254 Z" fill="#fff" stroke="#2e405f" stroke-width="2.2" stroke-linejoin="round"/></g><path d="M168 22 C 182 22, 190 34, 190 56 L 194 120 C 196 146, 188 164, 172 172 C 162 164, 156 148, 154 128 L 148 60 C 146 36, 154 22, 168 22 Z" fill="#fff" stroke="#2e405f" stroke-width="2.2" stroke-linejoin="round"/><g class="smk-mv" style="--dx:0px;--dy:0px"><line class="smk-ov" x1="214" y1="84" x2="214" y2="172" stroke="#ee7462" stroke-width="3" stroke-linecap="round"/><text x="222" y="166" font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700" fill="#c4513f">Overlap</text></g><g font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700"><text class="smk-off" x="20" y="140" fill="#6b7a93">Deep bite</text><text class="smk-fade" x="20" y="140" fill="#2e405f">Bite levelled</text></g></svg></div><div data-k="lips"><svg viewBox="0 0 320 260" role="img" aria-label="Side profile with the lips closing, the tongue rising to the palate and air flowing through the nose"><path d="M96 92 C 140 74, 190 72, 226 86" fill="none" stroke="#9aa6ba" stroke-width="2" stroke-linecap="round"/><g class="smk-air"><path d="M240 86 C 200 74, 140 76, 96 90 C 76 98, 70 120, 72 150" fill="none" stroke="#5fb3a1" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 9"/><text x="150" y="68" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700" fill="#2f7f6f">Air through the nose</text></g><path d="M96 112 C 130 98, 180 98, 214 110" fill="none" stroke="#2e405f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 0"/><g class="smk-mv" style="--dx:0px;--dy:26px"><path d="M102 150 C 112 118, 150 108, 186 112 C 204 114, 212 124, 206 132 C 190 142, 150 152, 118 166 Z" fill="#ee7462" fill-opacity=".2" stroke="#ee7462" stroke-width="2.2" stroke-linejoin="round"/><text x="150" y="136" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700" fill="#c4513f">Tongue</text></g><path d="M206 8 C 208 34, 212 50, 236 78 C 240 84, 236 90, 226 92 C 222 96, 224 100, 230 104 C 236 110, 234 118, 226 122" fill="none" stroke="#2e405f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g class="smk-rot"><path d="M226 128 C 236 134, 236 144, 226 150 C 222 156, 224 166, 230 176 C 232 196, 214 210, 186 214 C 160 216, 132 208, 112 196" fill="none" stroke="#2e405f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g font-family="Manrope,system-ui,sans-serif" font-size="12" font-weight="700" text-anchor="middle"><text class="smk-off" x="196" y="246" fill="#6b7a93">Lips apart, tongue low</text><text class="smk-fade" x="196" y="246" fill="#2e405f">Lips closed, tongue up</text></g></svg></div></template>
+<script>
+/* SMARTEE_V2: sign picker, planning tabs and booking forms on the two Smartee pages */
+(function () {
+  function each(sel, fn) { [].forEach.call(document.querySelectorAll(sel), fn); }
+  function phone() { return window.innerWidth <= 860; }
+
+  each('.smk-signs', function (sec) {
+    var items = sec.querySelectorAll('.smk-sign'), card = sec.querySelector('.smk-sign-card');
+    function show(i, fromTap) {
+      var it = items[i];
+      if (fromTap && phone() && it.classList.contains('is-open')) {
+        it.classList.remove('is-open'); it.querySelector('.smk-sign-btn').setAttribute('aria-expanded', 'false'); return;
+      }
+      [].forEach.call(items, function (x, k) {
+        var on = k === i; x.classList.toggle('is-open', on);
+        x.querySelector('.smk-sign-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      if (card) {
+        card.innerHTML = it.querySelector('.smk-sign-body').innerHTML;
+        card.classList.remove('smk-in'); void card.offsetWidth; card.classList.add('smk-in');
+      }
+    }
+    [].forEach.call(items, function (it, i) {
+      it.querySelector('.smk-sign-btn').addEventListener('click', function () { show(i, true); });
+    });
+    show(0, false);
+  });
+
+  var tpl = document.getElementById('smk-draws');
+  each('.smk-draw[data-draw]', function (d) {
+    var src = tpl && (tpl.content || tpl).querySelector('[data-k="' + d.getAttribute('data-draw') + '"]');
+    if (src) d.innerHTML = src.innerHTML;
+  });
+
+  each('.smk-plan', function (sec) {
+    var tabs = sec.querySelectorAll('[role="tab"]'), panels = sec.querySelectorAll('[role="tabpanel"]'), cur = 0;
+    function play(p) { p.classList.remove('is-on'); void p.offsetWidth; setTimeout(function () { p.classList.add('is-on'); }, 120); }
+    function sel(i, focus) {
+      cur = i;
+      [].forEach.call(tabs, function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+      [].forEach.call(panels, function (p, k) { p.hidden = k !== i; p.classList.remove('is-on'); });
+      play(panels[i]);
+      if (focus) tabs[i].focus();
+    }
+    [].forEach.call(tabs, function (t, i) {
+      t.addEventListener('click', function () { sel(i); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return; e.preventDefault(); sel((cur + d + tabs.length) % tabs.length, true);
+      });
+    });
+    sel(0);
+    if ('IntersectionObserver' in window) {
+      var seen = false;
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting && !seen) { seen = true; play(panels[cur]); } if (!e.isIntersecting) seen = false; });
+      }, { threshold: 0.4 }).observe(sec.querySelector('.smk-panels'));
+    }
+  });
+
+  each('.smk-form', function (f) {
+    var err = f.querySelector('[data-smk-err]');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(f), miss = [];
+      if (!String(d.get('name') || '').trim()) miss.push('name');
+      if (!/^[0-9 +()-]{8,}$/.test(String(d.get('phone') || '').trim())) miss.push('phone number');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email') || '').trim())) miss.push('email');
+      if (!d.get('who')) miss.push('who the appointment is for');
+      if (miss.length) { err.textContent = 'Please add the ' + miss.join(', ') + '.'; err.hidden = false; return; }
+      err.hidden = true;
+      if (window.__goThanks && window.__goThanks(f)) return;
+      f.innerHTML = '<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';
+    });
+  });
+})();
+
+</script>
 <div id="view-sleep-apnoea" hidden>
 <style>
 .sla-hero{background-image:url(images/sleep-hero-couple.jpg);background-position:70% 30%}
@@ -8774,7 +9066,7 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
     if(!d.get('who'))miss.push('who it’s for');
     if(!d.get('study'))miss.push('whether there’s been a sleep study');
     if(miss.length){err.textContent='Please add the '+miss.join(', ')+'.';err.hidden=false;return;}
-    err.hidden=true;f.innerHTML='<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';
+    err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';
   });
 })();
 </script>
@@ -10273,6 +10565,136 @@ html body #view-service-detail[data-svc="svc-omt"] #svd-extra-pre > .svd-x-cards
 </section>
 </div>
 
+<!-- THANKS_VIEW: the thank-you page every booking form goes to after a send (Sean, 22 Dec 2026). One design for all of DP's
+     thank-you addresses (/thank-you/, /thank-you-tmj/, /thank-you-sleep-apnea/ ...); the addresses stay, Google Ads counts form leads by them. -->
+<div id="view-thanks" hidden>
+<style>/* TY_PAGE: booking thank-you page, in the sleep-quiz thank-you style */
+#view-thanks{--ctp:clamp(56px,6.5vw,96px)}
+#view-thanks .ty-hero{background:#2e405f url(images/thanks-hero-reception.jpg) 72% 45%/cover no-repeat}
+#view-thanks .ty-hero .sqa-lead{max-width:600px;font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:rgba(255,255,255,.9);margin:0}
+#view-thanks .ty-hero .sqa-lead b{color:#fff}
+#view-thanks .ty-check{width:56px;height:56px;border-radius:50%;background:#ee7462;color:#fff;display:grid;place-items:center}
+#view-thanks .ty-check svg{width:28px;height:28px}
+#view-thanks .sqa-sec{background:#fff}
+#view-thanks .slt-dx{background:#f6f7fa}
+#view-thanks .ty-clin{background:#f6f7fa}
+#view-thanks .ty-kick{margin:0 0 10px}
+#view-thanks .ct-clinics h2{margin-bottom:12px}
+#view-thanks .ty-urgent{margin:0 0 clamp(22px,2.6vw,34px);font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--ink)}
+#view-thanks .ty-urgent a{color:var(--ink);font-weight:700}
+#view-thanks .ct-card{background:#fff}
+#view-thanks .ct-map{display:none !important}
+@media (min-width:861px){#view-thanks .slt-dx{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}#view-thanks .slt-dx .sqa-h2{text-wrap:wrap}}
+#view-thanks .ty-wa{display:inline-flex !important;align-items:center;justify-content:center;gap:10px}
+#view-thanks .ty-wa svg{width:20px;height:20px;flex:none}
+/* TY_WA: behaves like the header WhatsApp button: stays green, pulses on hover, presses in on tap */
+html body #view-thanks .ty-wa,html body #view-thanks .ty-wa:hover,html body #view-thanks .ty-wa:focus,html body #view-thanks .ty-wa:focus-visible,html body #view-thanks .ty-wa:active{background:#25D366 !important;border-color:#25D366 !important;color:#fff !important;outline:none}
+html body #view-thanks .ty-wa svg{color:#fff !important}
+html body #view-thanks .ty-wa{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s;min-height:56px;padding:0 32px;border:2px solid #25D366;border-radius:999px;font-family:inherit;font-size:16px;font-weight:700;line-height:1;text-decoration:none;box-sizing:border-box;cursor:pointer}
+@media (min-width:601px){html body #view-thanks .ty-wa{min-width:300px}}
+html body #view-thanks .ty-wa:hover,html body #view-thanks .ty-wa:focus-visible{animation:waPulse 1.6s ease-out infinite}
+html body #view-thanks .ty-wa:active{transform:scale(.97);transition-duration:.1s}
+/* TY_WA_QUIZ: the same WhatsApp button and call line on both sleep-quiz thank-you pages */
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa,html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:hover,html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:focus,html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:focus-visible,html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:active{background:#25D366 !important;border-color:#25D366 !important;color:#fff !important;outline:none}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa{display:inline-flex !important;align-items:center;justify-content:center;gap:10px;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s;min-height:56px;padding:0 32px;border:2px solid #25D366;border-radius:999px;font-family:inherit;font-size:16px;font-weight:700;line-height:1;text-decoration:none;box-sizing:border-box;cursor:pointer}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa svg{width:20px;height:20px;flex:none;color:#fff !important}
+@media (min-width:601px){html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa{min-width:300px}}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:hover,html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:focus-visible{animation:waPulse 1.6s ease-out infinite}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:active{transform:scale(.97);transition-duration:.1s}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-call{margin:-6px 0 0;font-size:16px;color:rgba(255,255,255,.85)}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-call a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-call a:hover{color:#ee7462}
+@media (prefers-reduced-motion:reduce){html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:hover,html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-wa:focus-visible{animation:none;box-shadow:0 0 0 4px rgba(37,211,102,.35) !important}}
+@media (max-width:860px){html body :is(#view-sleep-thanks-adult,#view-sleep-thanks-child) .ty-call{text-align:center;align-self:center}}
+@media (prefers-reduced-motion:reduce){html body #view-thanks .ty-wa:hover,html body #view-thanks .ty-wa:focus-visible{animation:none;box-shadow:0 0 0 4px rgba(37,211,102,.35) !important}}
+#view-thanks .ty-call{margin:-6px 0 0;font-size:16px;color:rgba(255,255,255,.85)}
+#view-thanks .ty-call a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#view-thanks .ty-call a:hover{color:#ee7462}
+@media (max-width:860px){
+#view-thanks .ty-hero .sqa-wrap{align-items:center;text-align:center}
+#view-thanks .ty-hero .sqa-lead{text-align:center}
+#view-thanks .ty-kick,#view-thanks .ty-urgent{text-align:center}
+#view-thanks .slt-steps ol{grid-template-columns:minmax(0,1fr)}
+#view-thanks .slt-steps > .sqa-stack:first-child,#view-thanks .slt-dx .sqa-stack,#view-thanks .ty-next-head{text-align:center;align-items:center}
+}
+</style>
+<div class="sqa" data-screen-label="Thank you, booking">
+<section class="sqa-hero slt-hero ty-hero" data-screen-label="Thank you hero, booking" aria-labelledby="ty-h">
+  <div class="sqa-wrap">
+    <nav class="svc-crumbs">
+      <a href="#home" class="nav-view-link svc-crumb-logo" data-view="home" aria-label="Go to homepage"><img src="uploads/0f0f2cd4e64644a97a72856b39d0b3e6.png" alt="DP Dental"></a>
+      <span>Thank you</span>
+    </nav>
+    <span class="ty-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <p class="sqa-kick">Booking request received</p>
+    <h1 id="ty-h">Thank you for choosing <span>DP Dental.</span></h1>
+    <p class="sqa-lead">A <b>Patient Relation Executive</b> will contact you as soon as possible to confirm an appointment on your preferred date and time.</p>
+    <div class="sqa-btns">
+      <a href="https://wa.me/6581286913" target="_blank" rel="noopener" class="ty-wa" aria-label="Chat on WhatsApp, 8128 6913"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg><span>WhatsApp 8128 6913</span></a>
+    </div>
+    <p class="ty-call">Or call <a href="tel:+6562193082">6219 3082</a></p>
+  </div>
+</section>
+
+<section class="sqa-sec ty-steps-sec" data-screen-label="What happens next, booking">
+  <div class="sqa-wrap sqa-stack slt-steps" style="gap:clamp(28px,3.5vw,48px)">
+    <div class="sqa-stack" style="gap:10px"><p class="sqa-kick">What happens next</p><h2 class="sqa-h2">After the booking request</h2></div>
+    <ol>
+      <li class="is-active" tabindex="0"><span>01</span><h3>The request reaches the clinic</h3><p>The details sent through the form go to the Patient Relation team.</p></li>
+      <li tabindex="0"><span>02</span><h3>A call to confirm a time</h3><p>The team gets in touch to confirm and arrange the appointment on the preferred date and time.</p></li>
+      <li tabindex="0"><span>03</span><h3>The first visit</h3><p>The dentist explains what the examination shows and any treatment that is recommended.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sqa-sec" data-screen-label="Our approach, booking">
+  <div class="sqa-wrap">
+    <div class="slt-dx">
+      <div class="sqa-stack"><p class="sqa-kick">Our approach</p><h2 class="sqa-h2">Functional, minimally invasive dentistry</h2></div>
+      <p class="sqa-p">DP Dental looks for the <strong>cause</strong> of a dental or jaw concern, and keeps as much of the <strong>natural tooth</strong> as possible.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sqa-sec" data-screen-label="Explore, booking">
+  <div class="sqa-wrap sqa-stack" style="gap:clamp(24px,3vw,36px)">
+    <div class="sqa-stack ty-next-head" style="gap:10px"><p class="sqa-kick">While you wait</p><h2 class="sqa-h2">More about DP Dental</h2></div>
+    <div class="slt-next">
+      <a href="#services" class="slt-card nav-view-link" data-view="services"><img src="images/general-dentistry.jpg" alt="A dental check-up at DP Dental" loading="lazy"><div><h3>Our services</h3><p>Check-ups, gum care, implants, aligners, children's dentistry and more, at Orchard and Katong.</p><em>Learn More <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></div></a>
+      <a href="#about" class="slt-card nav-view-link" data-view="about"><img src="images/10b7b5fbfe91ede1ee81bd2c943d1f04.jpg" alt="The DP Dental care team" loading="lazy"><div><h3>About DP Dental</h3><p>The team, the clinics and the approach behind the care.</p><em>Learn More <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></div></a>
+    </div>
+  </div>
+</section>
+</div>
+<section class="ct-clinics ty-clin" id="ty-clinics" aria-labelledby="ty-c">
+  <div class="ct-wrap">
+    <p class="sqa-kick ty-kick">Questions before the call?</p>
+    <h2 id="ty-c">Our clinics</h2>
+    <p class="ty-urgent">For any questions, call <a href="tel:+6562193082">6219 3082</a> or WhatsApp <a href="https://wa.me/6581286913" target="_blank" rel="noopener">8128 6913</a>.</p>
+    <div class="ct-grid">
+      <article class="ct-card">
+        <h3><a href="https://www.dpdental.com/dp-dental-orchard-clinic/" target="_blank" rel="noopener">DP Dental Orchard</a></h3>
+        <ul class="ct-rows">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>9 Scotts Road, #07-01 Scotts Medical Center, Pacific Plaza, Singapore 228210<br>Near Orchard MRT</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday, 9 AM to 6 PM<br>Saturday, 9 AM to 5 PM<br>Closed on Sundays and public holidays</span></li>
+        </ul>
+        <div class="ct-num"><a href="tel:+6562193082"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 6219 3082</a><a href="https://wa.me/6581286913" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg>WhatsApp 8128 6913</a><a href="https://www.google.com/maps?cid=8514112420876057413" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a></div>
+        <iframe class="ct-map" src="https://maps.google.com/maps?q=1.3065092,103.8321512&amp;t=m&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Map showing DP Dental Orchard"></iframe>
+      </article>
+      <article class="ct-card">
+        <h3><a href="https://www.dpdental.com/dp-dental-katong-clinic/" target="_blank" rel="noopener">DP Dental Katong</a></h3>
+        <ul class="ct-rows">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>451 Joo Chiat Rd, #02-01/03 Katong Point, Singapore 427664</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Monday to Friday, 9 AM to 6 PM<br>Saturday, 9 AM to 5 PM<br>Closed on Sundays and public holidays</span></li>
+        </ul>
+        <div class="ct-num"><a href="tel:+6564404605"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call 6440 4605</a><a href="https://wa.me/6580577381" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.56 12c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.23-4.25 9.48-9.47 9.48zm8.07-17.55A11.33 11.33 0 0 0 12.04.6C5.75.6.63 5.72.63 12c0 2.01.52 3.97 1.52 5.7L.53 23.6l6.04-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.28 0 11.4-5.12 11.4-11.4 0-3.05-1.19-5.91-3.33-8.06z"/></svg>WhatsApp 8057 7381</a><a href="https://www.google.com/maps/search/?api=1&amp;query=DP+Dental+Katong+Point+451+Joo+Chiat+Rd+Singapore+427664" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a></div>
+        <iframe class="ct-map" src="https://maps.google.com/maps?q=1.3069216,103.9045661&amp;t=m&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Map showing DP Dental Katong"></iframe>
+      </article>
+    </div>
+    <p class="ct-mail">Email <a href="mailto:enquiries@dpdental.com.sg">enquiries@dpdental.com.sg</a></p>
+  </div>
+</section>
+</div>
 <style>/* FOOTER_MORE: newsletter and brands in the footer */
 .footer-news p{margin:0 0 16px;font-size:14px;line-height:1.55}
 .nl-form{width:300px;max-width:100%;box-sizing:border-box;margin:0;padding:24px;border-radius:16px;background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:14px}
@@ -10413,7 +10835,7 @@ if(!String(d.get('name')||'').trim())miss.push('name');
 if(!/^[0-9 +()-]{8,}$/.test(String(d.get('phone')||'').trim()))miss.push('phone number');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim()))miss.push('email');
 if(miss.length){err.textContent='Please add the '+miss.join(', ')+'.';err.hidden=false;return;}
-err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans-serif;font-size:24px">Thank you</h2><p style="margin:0;line-height:1.6">This is a preview, so nothing was sent. On the website, this form goes to the clinic.</p>';});});
+err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans-serif;font-size:24px">Thank you</h2><p style="margin:0;line-height:1.6">This is a preview, so nothing was sent. On the website, this form goes to the clinic.</p>';});});
 </script>
 
 <script>
@@ -11024,6 +11446,7 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       services: document.getElementById('view-services'),
       about: document.getElementById('view-about'),
       contact: document.getElementById('view-contact'),
+      thanks: document.getElementById('view-thanks'),
       blog: document.getElementById('view-blog'),
       reviews: document.getElementById('view-reviews'),
       sustainability: document.getElementById('view-sustainability'),
@@ -11031,6 +11454,8 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       'sleep-quiz': document.getElementById('view-sleep-quiz'),
       smartee: document.getElementById('view-smartee'),
       'sleep-apnoea': document.getElementById('view-sleep-apnoea'),
+      'smt-kids': document.getElementById('view-smt-kids'),
+      'smt-adult': document.getElementById('view-smt-adult'),
       'sleep-thanks-adult': document.getElementById('view-sleep-thanks-adult'),
       'sleep-thanks-child': document.getElementById('view-sleep-thanks-child')
     };
@@ -12372,6 +12797,8 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       opts = opts || {};
       if (name === 'smartee') { name = 'service-detail'; opts.serviceId = 'svc-smartee'; }
       if (name === 'service-detail' && opts.serviceId === 'svc-sleep-apnoea') name = 'sleep-apnoea';
+      if (name === 'service-detail' && opts.serviceId === 'svc-smartee' && views['smt-adult']) name = 'smt-adult';
+      if (name === 'service-detail' && opts.serviceId === 'svc-smartee-kids' && views['smt-kids']) name = 'smt-kids';
       if (!views[name]) name = 'home';
       if (name === 'service-detail') {
         if (!opts.serviceId || !SERVICES_DATA[opts.serviceId]) {
@@ -12395,6 +12822,7 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       if (name === 'services') hash = '#services';
       if (name === 'about') hash = '#about';
       if (name === 'contact') hash = '#contact';
+      if (name === 'thanks') hash = '#thanks';
       if (name === 'blog') hash = '#blog';
       if (name === 'reviews') hash = '#reviews';
       if (name === 'sustainability') hash = '#sustainability';
@@ -12403,6 +12831,8 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       if (name === 'sleep-thanks-child') hash = '#sleep-thanks-child';
       if (name === 'smartee') hash = '#smartee';
       if (name === 'sleep-apnoea') hash = '#service/svc-sleep-apnoea';
+      if (name === 'smt-adult') hash = '#service/svc-smartee';
+      if (name === 'smt-kids') hash = '#service/svc-smartee-kids';
       if (name === 'service-detail') hash = '#service/' + opts.serviceId;
       if (window.location.hash !== hash) {
         history.replaceState(null, '', hash);
@@ -12441,7 +12871,7 @@ err.hidden=true;f.innerHTML='<h2 style="margin:0;font-family:Sora,system-ui,sans
       if (hash === '#about') {
         return { name: 'about' };
       }
-      if (hash === '#contact' || hash === '#blog' || hash === '#reviews' || hash === '#sustainability' || hash === '#sleep-quiz' || hash === '#smartee' || hash === '#sleep-thanks-adult' || hash === '#sleep-thanks-child') {
+      if (hash === '#contact' || hash === '#thanks' || hash === '#blog' || hash === '#reviews' || hash === '#sustainability' || hash === '#sleep-quiz' || hash === '#smartee' || hash === '#sleep-thanks-adult' || hash === '#sleep-thanks-child') {
         return { name: hash.slice(1) };
       }
       return { name: 'home' };
@@ -12942,7 +13372,7 @@ if(!/^[0-9 +()-]{8,}$/.test(String(d.get('phone')||'').trim()))miss.push('phone 
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(d.get('email')||'').trim()))miss.push('email');
 if(!d.get('who'))miss.push('who it’s for');
 if(miss.length){err.textContent='Please add the '+miss.join(', ')+'.';err.hidden=false;return;}
-err.hidden=true;f.innerHTML='<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';});})();
+err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<h3 class="sqa-q" tabindex="-1">Thank you</h3><p class="sqa-hint">The request has been sent. The clinic will be in touch to confirm a time. For anything urgent, call 6219 3082 or WhatsApp 8128 6913.</p>';});})();
 </script>
 <script>
 /* NO_EYEBROWS: hide any small, letter-spaced uppercase label that sits directly above an h1/h2
@@ -13999,6 +14429,12 @@ P+'.pcx .pcx-flow{fill:none;stroke:#8fd6ff;stroke-width:3;stroke-dasharray:6 9;a
       row.parentNode.insertBefore(f,row);});});}
   setInterval(run,700);addEventListener('load',function(){setTimeout(run,500)});
 })();
+</script>
+<script>/* TY_GO: every booking form opens the thank-you page (#thanks) after a valid submit */
+window.__goThanks=function(f){try{if(!window.__showView||!document.getElementById('view-thanks'))return false;
+var id=(f&&f.id)||'booking-form';try{(window.dataLayer=window.dataLayer||[]).push({event:'booking_form_submitted',form_id:id,page:location.hash||'#home'});}catch(x){}
+try{f.reset();var e=f.querySelector('.sqa-err,[data-ct-err],[data-book-err]');if(e)e.hidden=true;}catch(x){}
+window.__showView('thanks');window.scrollTo(0,0);return true;}catch(x){return false;}};
 </script>
 <script>/* PH_NAV: photo-card benefit carousels on phones get side arrows around the dots */
 (function(){
