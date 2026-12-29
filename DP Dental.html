@@ -6163,6 +6163,8 @@ html body .smk-view .smk-ag-group + .smk-ag-group{padding-top:clamp(28px,2.8vw,4
 html body .smk-view .smk-ag-feats > .smk-ag-card > div:last-child{border-top:1px solid rgba(46,64,95,.12)}
 html body .smk-view .smk-ag-trainers > .smk-ag-card > div:last-child{align-self:stretch;display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(46,64,95,.12);padding-left:20px}
 @media (max-width:1023px){html body .smk-view .smk-ag-trainers > .smk-ag-card > div:last-child{padding-left:16px}}
+/* AGK_PHONE: on a phone each trainer photo sits above its text, not beside a narrow column */
+@media (max-width:760px){html body .smk-view .smk-ag-trainers > .smk-ag-card{flex-direction:column;align-items:stretch;gap:12px;padding:16px 18px 20px}html body .smk-view .smk-ag-trainers .smk-ag-img{width:min(190px,62%);margin:0 auto}html body .smk-view .smk-ag-trainers > .smk-ag-card > div:last-child{border-left:0;border-top:1px solid rgba(46,64,95,.12);padding:14px 0 0}}
 @media (min-width:541px) and (max-width:760px){html body .smk-view .smk-ag-feats > .smk-ag-card > div:last-child{align-self:stretch;flex:1;display:flex;flex-direction:column;justify-content:center;border-top:0;border-left:1px solid rgba(46,64,95,.12)}}
 </style>
 <style id="smk-steps-style">
