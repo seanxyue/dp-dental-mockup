@@ -8505,6 +8505,24 @@ html body #view-sleep-apnoea .sla-signs-list ul.sqa-list > li:nth-child(-n+2){bo
 #view-service-detail .cmp-table tbody tr:last-child td.is-key{border-radius:0 0 18px 18px;background:#f3f5f9;box-shadow:inset 1px 0 0 #2e405f,inset -1px 0 0 #2e405f,inset 0 -1px 0 #2e405f}
 #view-service-detail .cmp-panel-h .cmp-badge{margin:0 0 0 auto}
 #view-service-detail .cmp-panel-h.is-key{flex-wrap:wrap}
+#view-service-detail .cmp-ours{color:var(--ink);font-weight:700}
+/* Phone tabs: the jaw joint guard is marked as DP Dental's whether or not it is the open tab */
+@media (max-width:760px){
+  html body #view-service-detail .cmp-tablist.cmp-tablist{flex-direction:column;gap:4px;padding:6px;border-radius:22px !important}
+  html body #view-service-detail .cmp-tablist.cmp-tablist .cmp-tab{width:100%;flex:none;padding:12px 16px;border-radius:16px !important;font-size:15px}
+  html body #view-service-detail .cmp-tablist.cmp-tablist .cmp-tab.is-key{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px;background:#fff;box-shadow:inset 0 0 0 2px #ee7462;font-size:17px;font-weight:700}
+  html body #view-service-detail .cmp-tablist.cmp-tablist .cmp-tab.is-key[aria-selected="true"]{background:#2e405f;box-shadow:none}
+  #view-service-detail .cmp-tab .cmp-badge{margin:0;font-size:13px;padding:6px 14px}
+  #view-service-detail .cmp-panel.is-key{border:0;box-shadow:inset 0 0 0 2px #2e405f;padding:0 21px 21px;overflow:hidden}
+  #view-service-detail .cmp-panel.is-key .cmp-panel-h{margin:0 -21px;padding:16px 21px;background:#2e405f;border-bottom:0}
+  #view-service-detail .cmp-panel.is-key .cmp-panel-h .cmp-badge{display:none}
+  #view-service-detail .cmp-panel.is-key .cmp-panel-h .cmp-ic,#view-service-detail .cmp-panel.is-key .cmp-panel-h .cmp-name{color:#fff}
+  /* heading, intro and link share one centre line on phones */
+  #view-service-detail .cmp .cmp-head-l{width:100%}
+  html body #view-service-detail .cmp .cmp-h2{max-width:none;text-align:center !important}
+  #view-service-detail .cmp .cmp-intro{text-align:center;margin:0 auto}
+  #view-service-detail .cmp .cmp-link{display:flex;width:fit-content;margin-left:auto;margin-right:auto}
+}
 
 /* Tools we use: no image zoom on hover */
 #view-service-detail .svd-tools-row img{transform:none !important;transition:none !important}
@@ -12102,6 +12120,7 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
         eyebrow: 'Mouth appliances',
         heading: 'OTC Protection Guard, jaw joint guard or Night guard',
         intro: 'Three kinds of mouth appliance are often confused. They can look alike, but they are made in different ways and do different jobs.',
+        ours: 'The jaw joint guard is the one we provide at DP Dental.',
         rows: ['What it is', 'Made to', 'Designed to', 'Worn'],
         items: [
           { key: 'otc-guard', name: 'OTC Protection Guard', icon: 'nightguard', cells: [
@@ -12484,15 +12503,18 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
         };
         var renderCompare = function (C) {
           if (!C) return '';
-          var h = '<div class="cmp-head"><div class="cmp-head-l"><p class="cmp-eyebrow">' + esc(C.eyebrow) + '</p><h2 class="cmp-h2">' + esc(C.heading) + '</h2></div><p class="cmp-intro">' + esc(C.intro) + '</p></div>';
+          var h = '<div class="cmp-head"><div class="cmp-head-l"><p class="cmp-eyebrow">' + esc(C.eyebrow) + '</p><h2 class="cmp-h2">' + esc(C.heading) + '</h2></div><p class="cmp-intro">' + esc(C.intro) + (C.ours ? ' <strong class="cmp-ours">' + esc(C.ours) + '</strong>' : '') + '</p></div>';
+          /* phone tabs: DP Dental's own appliance is open first and always carries the badge */
+          var cmpFirst = C.items.map(function (it) { return !!it.featured; }).indexOf(true); if (cmpFirst < 0) cmpFirst = 0;
+          var CMP_BADGE = '<span class="cmp-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Provided at DP Dental</span>';
           /* desktop / tablet: table */
           h += '<div class="cmp-table-wrap"><table class="cmp-table"><caption class="cmp-sr">Comparison of ' + C.items.map(function (it) { return esc(it.name); }).join(', ') + '</caption><colgroup><col class="cmp-col-l">' + C.items.map(function () { return '<col>'; }).join('') + '</colgroup>'
             + '<thead><tr><td class="cmp-corner"></td>' + C.items.map(function (it) { return '<th scope="col" class="cmp-th' + (it.featured ? ' is-key' : '') + '">' + cmpIcon(it.icon) + '<span class="cmp-name">' + esc(it.name) + '</span>' + (it.featured ? '<span class="cmp-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Provided at DP Dental</span>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>'
             + C.rows.map(function (r, ri) { return '<tr><th scope="row" class="cmp-rl">' + esc(r) + '</th>' + C.items.map(function (it) { return '<td' + (it.featured ? ' class="is-key"' : '') + '>' + cmpText(it.cells[ri]) + '</td>'; }).join('') + '</tr>'; }).join('')
             + '</tbody></table></div>';
           /* mobile: pill tabs + one card */
-          h += '<div class="cmp-tabs"><div class="cmp-tablist" role="tablist" aria-label="' + esc(C.eyebrow) + '">' + C.items.map(function (it, k) { return '<button type="button" role="tab" class="cmp-tab" id="cmp-tab-' + it.key + '" aria-controls="cmp-panel-' + it.key + '" aria-selected="' + (k === 0) + '" tabindex="' + (k === 0 ? 0 : -1) + '">' + esc(it.name) + '</button>'; }).join('') + '</div>'
-            + C.items.map(function (it, k) { return '<div class="cmp-panel" role="tabpanel" id="cmp-panel-' + it.key + '" aria-labelledby="cmp-tab-' + it.key + '" tabindex="0"' + (k === 0 ? '' : ' hidden') + '><div class="cmp-panel-h' + (it.featured ? ' is-key' : '') + '">' + cmpIcon(it.icon) + '<span class="cmp-name">' + esc(it.name) + '</span>' + (it.featured ? '<span class="cmp-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Provided at DP Dental</span>' : '') + '</div><dl>' + C.rows.map(function (r, ri) { return '<div class="cmp-row"><dt>' + esc(r) + '</dt><dd>' + cmpText(it.cells[ri]) + '</dd></div>'; }).join('') + '</dl></div>'; }).join('') + '</div>';
+          h += '<div class="cmp-tabs"><div class="cmp-tablist" role="tablist" aria-label="' + esc(C.eyebrow) + '">' + C.items.map(function (it, k) { return '<button type="button" role="tab" class="cmp-tab' + (it.featured ? ' is-key' : '') + '" id="cmp-tab-' + it.key + '" aria-controls="cmp-panel-' + it.key + '" aria-selected="' + (k === cmpFirst) + '" tabindex="' + (k === cmpFirst ? 0 : -1) + '">' + (it.featured ? '<span class="cmp-tab-n">' + esc(it.name) + '</span> ' + CMP_BADGE : esc(it.name)) + '</button>'; }).join('') + '</div>'
+            + C.items.map(function (it, k) { return '<div class="cmp-panel' + (it.featured ? ' is-key' : '') + '" role="tabpanel" id="cmp-panel-' + it.key + '" aria-labelledby="cmp-tab-' + it.key + '" tabindex="0"' + (k === cmpFirst ? '' : ' hidden') + '><div class="cmp-panel-h' + (it.featured ? ' is-key' : '') + '">' + cmpIcon(it.icon) + '<span class="cmp-name">' + esc(it.name) + '</span>' + (it.featured ? '<span class="cmp-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Provided at DP Dental</span>' : '') + '</div><dl>' + C.rows.map(function (r, ri) { return '<div class="cmp-row"><dt>' + esc(r) + '</dt><dd>' + cmpText(it.cells[ri]) + '</dd></div>'; }).join('') + '</dl></div>'; }).join('') + '</div>';
           if (C.note) h += '<aside class="cmp-note" aria-label="' + esc(C.note.heading) + '"><h3>' + esc(C.note.heading) + '</h3><p>' + cmpText(C.note.body) + '</p></aside>';
           if (C.link) h += '<a class="cmp-link" href="#' + esc(C.link.target) + '" data-scroll-to="' + esc(C.link.target) + '">' + esc(C.link.text) + ' <span aria-hidden="true">→</span></a>';
           return '<div class="cmp">' + h + '</div>';
