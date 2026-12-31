@@ -12604,7 +12604,7 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
           });
         };
         requestAnimationFrame(lockCauses); setTimeout(lockCauses, 500);
-        if (!window.__lockCausesR) { window.__lockCausesR = true; addEventListener('resize', function () { clearTimeout(window.__lcT); window.__lcT = setTimeout(lockCauses, 150); }); }
+        if (!window.__lockCausesR) { window.__lockCausesR = true; var lcW = innerWidth; addEventListener('resize', function (e) { if (e.isTrusted && innerWidth === lcW) return; lcW = innerWidth; clearTimeout(window.__lcT); window.__lcT = setTimeout(function () { if (window.__steady) window.__steady(lockCauses); else lockCauses(); }, 150); }); }
         /* Common causes: auto-advance to the next point every 7 seconds (paused while hovered, restarted on click) */
         if (!window.__causeTimer) { window.__causeTimer = setInterval(function () {
           if (window.innerWidth <= 760) return;
@@ -12845,7 +12845,7 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
             msg.textContent = cur; if (mx) msg.style.minHeight = mx + 'px';
           };
           requestAnimationFrame(lock); setTimeout(lock, 400);
-          if (!msg.__lk) { msg.__lk = true; addEventListener('resize', function () { if (msg.isConnected) lock(); }); }
+          if (!msg.__lk) { msg.__lk = true; var lkW = innerWidth; addEventListener('resize', function (e) { if (e.isTrusted && innerWidth === lkW) return; lkW = innerWidth; if (msg.isConnected) lock(); }); }
         });
         extraEl.innerHTML = post;
         // Research: move the "See all studies" link up beside the heading, on the right
@@ -13824,9 +13824,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   addEventListener('hashchange',function(){ soon(450); setTimeout(run,1200); });
   addEventListener('load',function(){ soon(300); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.nav-view-link,[data-view]')){ soon(500); setTimeout(run,1300); } });
-  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(run,400); });
+  var rt, rw=innerWidth; addEventListener('resize',function(e){ if(e.isTrusted&&innerWidth===rw) return; rw=innerWidth; clearTimeout(rt); rt=setTimeout(run,400); }); /* width only, see RHYTHM */
   if(document.readyState!=='loading') soon(300); else document.addEventListener('DOMContentLoaded',function(){ soon(300); });
-  var _run=run; run=function(){ _run(); if(window.__rhythm) setTimeout(window.__rhythm,60); };
+  var _run=run; run=function(){ if(window.__steady) window.__steady(_run); else _run(); if(window.__rhythm) setTimeout(window.__rhythm,60); };
   window.__bookCTA={run:run,go:go,target:target};
 })();
 </script>
@@ -13977,11 +13977,31 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
       set(s,'padding-top', same? 0 : p); set(s,'padding-bottom',p); set(s,'margin-top','0px'); set(s,'margin-bottom','0px');
     }
   }
+  /* STEADY: each pass takes the spacing off and puts it back. Browsers with scroll anchoring moved the page by that
+     amount every time (the phone "jumping" bug), so anchoring is off during the pass and whatever the reader is
+     looking at is put back where it was. Use window.__steady(fn) for any other script that rebuilds the layout. */
+  function inView(){
+    if(window.scrollY<4) return null; var x=innerWidth/2;
+    for(var y=Math.round(innerHeight*0.35);y<innerHeight-20;y+=60){ var el=document.elementFromPoint(x,y), fixed=false;
+      for(var p=el;p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){ var ps=getComputedStyle(p).position; if(ps==='fixed'||ps==='sticky'){ fixed=true; break; } }
+      if(el&&!fixed&&el!==document.body&&el!==document.documentElement&&!(el.closest&&el.closest('[data-bk-auto]'))) return el; }
+    return null;
+  }
+  window.__steady=function(fn){
+    var d=document.documentElement, had=d.style.getPropertyValue('overflow-anchor'), el=inView(), top=el?el.getBoundingClientRect().top:0;
+    d.style.setProperty('overflow-anchor','none');
+    try{ fn(); }finally{
+      if(el&&el.isConnected){ var r=el.getBoundingClientRect(), dy=r.top-top; if(r.height>0&&Math.abs(dy)>=1) window.scrollBy({top:dy,left:0,behavior:'instant'}); }
+      void d.offsetHeight; if(had) d.style.setProperty('overflow-anchor',had); else d.style.removeProperty('overflow-anchor');
+    }
+  };
+  var _pass=run; run=function(){ window.__steady(_pass); };
   var tm; function soon(d){ clearTimeout(tm); tm=setTimeout(run,d||400); }
   addEventListener('load',function(){ soon(300); setTimeout(run,1500); });
   addEventListener('hashchange',function(){ soon(700); setTimeout(run,1800); });
   document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('.nav-view-link,[data-view]')){ soon(700); setTimeout(run,1800); } });
-  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(run,300); });
+  /* a phone's address bar showing or hiding is also a "resize": only a change of width needs a new pass */
+  var rt, rw=innerWidth; addEventListener('resize',function(e){ if(e.isTrusted&&innerWidth===rw) return; rw=innerWidth; clearTimeout(rt); rt=setTimeout(run,300); });
   window.__rhythm=run;
 })();
 </script>
@@ -14128,7 +14148,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   function eq(){[].forEach.call(document.querySelectorAll('#view-service-detail .ph-grid'),function(g){var cs=g.querySelectorAll('.ph-cap'),m=0;[].forEach.call(cs,function(c){c.style.minHeight='';});[].forEach.call(cs,function(c){m=Math.max(m,c.offsetHeight)});[].forEach.call(cs,function(c){c.style.minHeight=m+'px'})})}
   var t;function soon(d){clearTimeout(t);t=setTimeout(function(){run();eq()},d||450);}
   addEventListener('load',function(){soon(400);setTimeout(function(){run();eq()},1500)});addEventListener('hashchange',function(){soon(550);setTimeout(function(){run();eq()},1600)});
-  var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(eq,200)});
+  var rz,rzW=innerWidth;addEventListener('resize',function(e){if(e.isTrusted&&innerWidth===rzW)return;rzW=innerWidth;clearTimeout(rz);rz=setTimeout(function(){if(window.__steady)window.__steady(eq);else eq();},200)});
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(eq,100)});
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.nav-view-link,[data-view]'))soon(700)},true);
 })();
