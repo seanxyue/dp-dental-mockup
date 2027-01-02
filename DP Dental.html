@@ -7764,6 +7764,9 @@ html body #view-service-detail#view-service-detail #svd-overview#svd-overview p.
 #view-service-detail #svd-overview .ov-m + .ov-m{margin-top:-6px}
 #view-service-detail #svd-overview .ov-m strong{color:var(--ink)}}
 @media (min-width:761px){#view-service-detail #svd-overview .ov-m{display:none !important}}
+#view-service-detail #svd-overview .ov-urgent{margin-top:8px;padding:16px 20px;border-radius:14px;background:#eef0f4;color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.6;font-style:italic;text-wrap:pretty}
+@media (max-width:1023px){#view-service-detail #svd-overview .ov-urgent{text-align:center}}
+@media (max-width:760px){#view-service-detail[data-svc="svc-tmj"] #svd-overview .ov-orig + .ov-m{margin-top:14px}#view-service-detail[data-svc="svc-tmj"] #svd-overview .ov-m + .ov-m{margin-top:2px}}
 /* NO_CORAL_TOP: no coral top line on step, benefit and goal cards (all states) */
 html body #view-service-detail .svd-steps li,html body #view-service-detail .svd-steps li:first-child,html body #view-service-detail .svd-steps li:hover{border-top-color:rgba(255,255,255,.12) !important}
 html body .goal-line,html body .goal-line.is-first,html body .goal-grid .goal-card:hover .goal-line,html body .goal-grid .goal-card:hover .goal-line.is-first{border-top-color:rgba(46,64,95,.12) !important}
@@ -11840,9 +11843,13 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
       image: 'images/tmj-hero-v5.jpg',
       imageAlt: 'Adult with a hand on the side of the jaw',
       overview: [
-        'What is TMJ disorder (TMD)?',
-        '<strong>TMJ disorder, also called TMD, is a problem in the jaw joints or the muscles that move the jaw.</strong> It can cause jaw pain, clicking, locking and headaches. The <strong>temporomandibular joints (TMJ)</strong> connect the lower jaw to the skull, one in front of each ear. The joints work each time the mouth opens to chew, speak, yawn or swallow. Signs can include <strong>pain in the jaw, face or temples</strong>, <strong>clicking or popping</strong> when opening, a jaw that locks or does not open fully, and <strong>headaches or ear symptoms</strong> with no ear cause found. Clenching, grinding, the way the teeth meet and muscle tension can each play a part, and more than one factor is often involved.'
+        /* Dr Yue's introduction, word for word, 2 Jan 2027. Only the bold is ours. */
+        'TMJ disorder (TMD): managing the muscles and joints behind jaw pain',
+        '<strong>TMJ disorder, also called TMD, affects the jaw joints and the muscles that move the jaw.</strong> It can cause jaw pain, clicking, locking, headaches, and neck or shoulder aches.',
+        'Headaches and facial pain can have many causes. Once your doctor has ruled out a neurological problem, the <strong>muscles and joints of the jaw and neck</strong> are high on the list of likely contributors. This is the <strong>musculoskeletal part</strong>, and it is what we manage at DP Dental.',
+        'We assess your jaw joints, muscles, bite, tongue posture and neck. <strong>TENS</strong> relaxes the jaw muscles, and <strong>K7 jaw tracking</strong> records the jaw\'s neutral resting position. Your <strong>Jaw Joint Guard</strong> is custom-made to that position to support the joints and help the muscles relax. <strong>Myofunctional therapy</strong> and <strong>physiotherapy</strong> may be part of your care.'
       ],
+      overviewUrgent: 'If you have a sudden severe headache, facial numbness or weakness, or changes in vision or speech, seek urgent medical care first.',
       note: 'A simple self-check: place a finger on the joint just in front of the ear and open the mouth wide until the joint can be felt moving. A click, or tenderness when pressing, can be a sign of TMD. Only an examination can confirm it.',
       selfCheck: {
         title: 'A simple self-check',
@@ -12069,7 +12076,7 @@ err.hidden=true;if(window.__goThanks&&window.__goThanks(f))return;f.innerHTML='<
         if (sc) ovPs = (data.lead ? [data.lead] : []).concat(data.overview).map(function (p, k) {
           return k === 0 ? '<p class="svd-ov-title" style="padding-bottom:75px;border-bottom:1px solid rgba(46,64,95,.14);width:366px;height:44px">' + p + '</p>' : '<p style="margin:0;font-family:inherit;font-size:16px;font-weight:400;line-height:1.7;letter-spacing:0;color:#5b6e8c;text-wrap:pretty">' + p + '</p>';
         }).join('');
-        overview.innerHTML = (sc ? '<div style="grid-column:1;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:16px">' + ovPs + '</div>' : ovPs) + (sc ? '<div style="grid-column:2;grid-row:1;align-self:stretch;position:relative;min-height:clamp(280px,30vw,420px);border-radius:20px;overflow:hidden;background:#e9e4dc"><image-slot id="tmj-overview-img" shape="rect"' + (data.overviewImage ? ' src="' + data.overviewImage + '"' : '') + ' placeholder="Drop a TMJ / jaw joint image" style="position:absolute;inset:0"></image-slot></div>' : '') + (data.stats ? '<div class="svd-stats">' + data.stats.items.map(function (s) { return '<div><b>' + s.n + '</b><span>' + s.l + '</span></div>'; }).join('') + '<a class="svd-stats-src" href="' + data.stats.href + '" target="_blank" rel="noopener">' + data.stats.src + '</a></div>' : '');
+        overview.innerHTML = (sc ? '<div style="grid-column:1;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:16px">' + ovPs + (data.overviewUrgent ? '<div class="ov-urgent">' + data.overviewUrgent + '</div>' : '') + '</div>' : ovPs) + (sc ? '<div style="grid-column:2;grid-row:1;align-self:stretch;position:relative;min-height:clamp(280px,30vw,420px);border-radius:20px;overflow:hidden;background:#e9e4dc"><image-slot id="tmj-overview-img" shape="rect"' + (data.overviewImage ? ' src="' + data.overviewImage + '"' : '') + ' placeholder="Drop a TMJ / jaw joint image" style="position:absolute;inset:0"></image-slot></div>' : '') + (data.stats ? '<div class="svd-stats">' + data.stats.items.map(function (s) { return '<div><b>' + s.n + '</b><span>' + s.l + '</span></div>'; }).join('') + '<a class="svd-stats-src" href="' + data.stats.href + '" target="_blank" rel="noopener">' + data.stats.src + '</a></div>' : '');
         var ovEyebrow = ovSec && ovSec.querySelector(':scope > .svd-eyebrow');
         overview.style.cssText = '';
         if (ovEyebrow) ovEyebrow.style.display = '';
@@ -15399,7 +15406,7 @@ html body .smk-view .smk-rel-grid > *,html body .smk-view .smk-read-grid > *,htm
     groups.forEach(function(g){var d=document.createElement('div');d.className='ov-m';
       d.innerHTML=g.map(function(p){return p.innerHTML.trim()}).join(' ');
       ['fontFamily','fontSize','lineHeight','color','textAlign','letterSpacing'].forEach(function(n){d.style[n]=cs[n]});
-      last.parentNode.insertBefore(d,null);});
+      last.parentNode.insertBefore(d,box.querySelector(':scope > .ov-urgent'));});
     body.forEach(function(p){p.classList.add('ov-orig')});}
   setInterval(run,800);addEventListener('hashchange',function(){setTimeout(run,600);setTimeout(run,1600)});addEventListener('load',function(){setTimeout(run,500)});
 })();
